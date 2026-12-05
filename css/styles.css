@@ -14,7 +14,7 @@
   --ink: #1d231f;
   --muted: #5e655f;
   --sage: #eef1e7;
-  --fog: #e3e3df;
+  --night: #0e1310;
 
   --serif: "Cormorant Garamond", "Iowan Old Style", Georgia, serif;
   --sans: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -175,7 +175,7 @@ h3 { font-size: clamp(24px, 2.2vw, 30px); line-height: 1.15; }
   height: 100vh; height: 100svh;
   min-height: 560px;
   overflow: hidden;
-  background: var(--fog);
+  background: var(--night);
   cursor: none;
 }
 @media (hover: none) { .hero { cursor: auto; } }
@@ -206,25 +206,23 @@ h3 { font-size: clamp(24px, 2.2vw, 30px); line-height: 1.15; }
 .hero .eyebrow { justify-content: center; margin-bottom: 30px; }
 
 /* the ordinary side */
-.hero__ordinary { color: #a3a39e; background: radial-gradient(120% 80% at 50% 40%, #ebebe7 0%, var(--fog) 70%); }
-.hero__ordinary .eyebrow, .hero__ordinary .eyebrow small { color: #a9a9a4; }
-.hero__ordinary .hero__title { color: #b9b9b4; }
-.hero__ordinary .hero__find { color: #a3a39e; }
+.hero__ordinary { color: #4d524d; background: radial-gradient(120% 80% at 50% 40%, #1a201c 0%, var(--night) 70%); }
+.hero__ordinary .eyebrow, .hero__ordinary .eyebrow small { color: #4a4f4a; }
+.hero__ordinary .hero__title { color: #343a35; }
+.hero__ordinary .hero__find { color: #5a5f59; }
 .hero__hint {
   position: absolute; left: 0; right: 0; bottom: 32px;
   font-size: 11px; font-weight: 600; letter-spacing: .3em; text-transform: uppercase;
-  color: #8f8f8a; transition: opacity .8s;
+  color: #4d524d; transition: opacity .8s;
 }
 
 /* the beautiful side */
 .hero__beautiful {
-  background:
-    radial-gradient(circle 340px at var(--x) var(--y), #fbe9c2 0%, rgba(251,233,194,.5) 45%, rgba(251,233,194,0) 100%),
-    var(--cream);
+  background: var(--cream);
   color: var(--green);
   pointer-events: none;
-  -webkit-mask-image: radial-gradient(circle var(--r) at var(--x) var(--y), #000 0%, #000 62%, transparent 100%);
-          mask-image: radial-gradient(circle var(--r) at var(--x) var(--y), #000 0%, #000 62%, transparent 100%);
+  -webkit-mask-image: radial-gradient(circle var(--r) at var(--x) var(--y), #000 0%, #000 50%, transparent 100%);
+          mask-image: radial-gradient(circle var(--r) at var(--x) var(--y), #000 0%, #000 50%, transparent 100%);
 }
 .hero__beautiful .eyebrow { color: var(--green); }
 .hero__beautiful .hero__find { color: var(--gold); }
@@ -268,7 +266,7 @@ h3 { font-size: clamp(24px, 2.2vw, 30px); line-height: 1.15; }
 .cursor {
   position: fixed; left: 0; top: 0; z-index: 60;
   width: 16px; height: 16px; margin: -8px 0 0 -8px;
-  border: 1px solid var(--green); border-radius: 50%;
+  border: 1px solid var(--gold-soft); border-radius: 50%;
   pointer-events: none; opacity: 0;
   transition: opacity .3s, width .3s, height .3s, margin .3s;
 }
