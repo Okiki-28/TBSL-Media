@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
 import PostCard from '../components/PostCard.astro';
 import Newsletter from '../components/Newsletter.astro';
+import Carousel from '../components/Carousel.astro';
 import { SITE, TOPICS, SECTION_TOPICS } from '../data/site';
 import { getPosts } from '../lib/posts';
 import { Image } from 'astro:assets';
@@ -35,10 +36,10 @@ const notes = [
 ] as const;
 
 const screens = [
-  { photo: originalPhoto, tag: 'Featured · Premiering soon', title: 'The first TBSL Media original' },
-  { photo: skitsPhoto, tag: 'Coming soon', title: 'Original Skits' },
-  { photo: shortsPhoto, tag: 'Coming soon', title: 'Short Films' },
-  { photo: interviewsPhoto, tag: 'Coming soon', title: 'Interviews & Productions' },
+  { photo: originalPhoto, tag: 'Featured · Premiering soon', title: 'The first TBSL Media original', text: 'Our first production — a story about family, faith and finding the beautiful side.' },
+  { photo: skitsPhoto, tag: 'Coming soon', title: 'Original Skits', text: 'Short, funny and familiar: everyday situations seen in a new light.' },
+  { photo: shortsPhoto, tag: 'Coming soon', title: 'Short Films', text: 'Stories with heart, told in a few quiet minutes.' },
+  { photo: interviewsPhoto, tag: 'Coming soon', title: 'Interviews & Productions', text: 'Honest conversations with people whose journeys are worth hearing.' },
 ];
 
 const partner = `mailto:${SITE.email}?subject=${encodeURIComponent('Partnering with TBSL Media')}`;
@@ -122,18 +123,7 @@ const partner = `mailto:${SITE.email}?subject=${encodeURIComponent('Partnering w
       </div>
       <p class="lede reveal">Original skits, short films, interviews and productions — life’s experiences on screen with humour, emotion and imagination. Laugh, reflect, and sometimes see a familiar situation in an entirely new light.</p>
     </div>
-    <ul class="rail" aria-label="Videos">
-      {screens.map((s, i) => (
-        <li class:list={['screen', 'reveal', { 'screen--feature': i === 0 }]}>
-          <div class="screen__frame">
-            <Image src={s.photo} alt="" widths={[400, 800, 1400]} sizes={i === 0 ? '(max-width: 860px) 90vw, 760px' : '380px'} />
-            <span class="play" aria-hidden="true"></span>
-          </div>
-          <span class="tag">{s.tag}</span>
-          <h3>{s.title}</h3>
-        </li>
-      ))}
-    </ul>
+    <div class="reveal"><Carousel slides={screens} label="TBSL Media films and videos" /></div>
   </section>
 
   <!-- ============ The Editorial ============ -->
@@ -235,40 +225,8 @@ const partner = `mailto:${SITE.email}?subject=${encodeURIComponent('Partnering w
   .note p { color: var(--muted); font-size: 15px; }
   .lu__more { grid-column: 1 / -1; justify-self: center; margin-top: 56px; }
 
-  /* ---- Watch: a sideways rail you can swipe ---- */
+  /* ---- Watch ---- */
   .watch__head { display: grid; grid-template-columns: 1.2fr 1fr; gap: 24px clamp(32px, 6vw, 96px); align-items: end; margin-bottom: clamp(44px, 6vw, 72px); }
-  .rail {
-    list-style: none; display: flex; gap: clamp(16px, 2vw, 28px);
-    overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
-    padding: 10px max(var(--gutter), calc((100vw - var(--wrap)) / 2 + var(--gutter))) 30px;
-    scroll-padding-inline: max(var(--gutter), calc((100vw - var(--wrap)) / 2 + var(--gutter)));
-  }
-  .rail::-webkit-scrollbar { display: none; }
-  .screen { flex: 0 0 clamp(260px, 30vw, 380px); scroll-snap-align: start; }
-  .screen--feature { flex-basis: clamp(300px, 56vw, 760px); }
-  .screen__frame { position: relative; overflow: hidden; aspect-ratio: 4 / 5; border-radius: 32px; display: grid; place-items: center; margin-bottom: 18px; background: var(--paper); }
-  .screen__frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease); }
-  .screen__frame::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 50%, rgba(1,39,22,.35)); }
-  .screen:hover .screen__frame img { transform: scale(1.05); }
-
-  .screen--feature .screen__frame { aspect-ratio: auto; height: calc(100% - 92px); min-height: 300px; border-radius: 32px 160px 32px 32px; }
-  .screen h3 { margin-top: 4px; }
-  .screen--feature h3 { font-size: clamp(26px, 2.6vw, 36px); }
-  .play {
-    position: relative; z-index: 2;
-    width: 72px; height: 72px; border-radius: 50%;
-    border: 1.5px solid var(--green);
-    background: rgba(251,248,240,.7);
-    backdrop-filter: blur(6px);
-    transition: transform .5s var(--spring), background .4s;
-  }
-  .play::after {
-    content: ""; position: absolute; left: 54%; top: 50%; transform: translate(-50%, -50%);
-    border-left: 16px solid var(--green); border-top: 10px solid transparent; border-bottom: 10px solid transparent;
-  }
-  .screen:hover .play { transform: scale(1.12); background: var(--cream); }
-  .screen--feature .play { width: 96px; height: 96px; }
-
   /* ---- Editorial: the one dark band ---- */
   .ed__grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(48px, 8vw, 120px); align-items: start; }
   .ed__text { font-size: 18px; margin: 28px 0 36px; max-width: 52ch; }
@@ -322,7 +280,6 @@ const partner = `mailto:${SITE.email}?subject=${encodeURIComponent('Partnering w
     .note:nth-child(n), .latest__more > :global(*) { margin-top: 0 !important; }
     .note a { min-height: 0; }
     .watch__head, .ed__grid, .about { grid-template-columns: 1fr; }
-    .screen--feature .screen__frame { height: auto; aspect-ratio: 4 / 5; min-height: 0; }
   }
   @media (max-width: 560px) {
     .themes { grid-template-columns: 1fr 1fr; gap: 18px; }
