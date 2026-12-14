@@ -1,0 +1,314 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import PostCard from '../components/PostCard.astro';
+import Newsletter from '../components/Newsletter.astro';
+import { SITE, TOPICS, SECTION_TOPICS } from '../data/site';
+import { getPosts } from '../lib/posts';
+
+const posts = await getPosts();
+const lead = posts.find((p) => p.data.featured) ?? posts[0];
+const others = posts.filter((p) => p !== lead).slice(0, 3);
+
+const themes = [
+  { topic: 'little-joys', art: 'sun', text: 'The small, everyday moments that quietly make life beautiful.' },
+  { topic: 'relationships', art: 'rings', text: 'Love, belonging and the people who walk through life with us.' },
+  { topic: 'wellbeing', art: 'leaf', text: 'Caring for body, mind and spirit, one gentle step at a time.' },
+  { topic: 'personal-growth', art: 'rise', text: 'Reflections, victories and lessons that help us become more.' },
+] as const;
+
+const notes = [
+  { topic: 'conversations', title: 'Around the table', text: 'Sitting down with people to talk about what really shaped them.' },
+  { topic: 'resilience', title: 'Through the storm', text: 'Journeys of courage, faith and finding the way forward.' },
+  { topic: 'perspectives', title: 'Voices worth hearing', text: 'People and points of view we don’t hear often enough.' },
+] as const;
+
+const screens = [
+  { art: 'film', tag: 'Featured · Premiering soon', title: 'The first TBSL Media original' },
+  { art: 'skit', tag: 'Coming soon', title: 'Original Skits' },
+  { art: 'short', tag: 'Coming soon', title: 'Short Films' },
+  { art: 'talk', tag: 'Coming soon', title: 'Interviews & Productions' },
+];
+
+const partner = `mailto:${SITE.email}?subject=${encodeURIComponent('Partnering with TBSL Media')}`;
+---
+<Base>
+  <Hero />
+
+  <!-- ============ The Beautiful Side ============ -->
+  <section id="the-beautiful-side" class="section section--cream">
+    <div class="wrap bs">
+      <div class="bs__head reveal">
+        <p class="kicker">The Beautiful Side</p>
+        <h2>Look a little <em>closer.</em></h2>
+      </div>
+      <p class="lede bs__lede reveal">Life is not always perfect, but we believe there is something beautiful to discover in every season. Here, we celebrate the little joys, remarkable victories, meaningful relationships and everyday experiences that make life worth living — through a lens of hope, gratitude and possibility.</p>
+
+      <ul class="themes">
+        {themes.map((t, i) => (
+          <li class="theme reveal">
+            <a href={`/topics/${t.topic}/`}>
+              <div class:list={['theme__art', 'art', `art--${t.art}`]} style={`--shape: var(--blob-${i + 1})`}></div>
+              <h3>{TOPICS[t.topic]}</h3>
+              <p>{t.text}</p>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <a class="more bs__more reveal" href="/the-beautiful-side/">Explore The Beautiful Side</a>
+    </div>
+  </section>
+
+  <!-- ============ Latest posts ============ -->
+  {lead && (
+    <section class="section section--paper dome latest" aria-labelledby="latest-title">
+      <div class="wrap">
+        <div class="latest__head reveal">
+          <h2 id="latest-title">Fresh from the <em>journal</em></h2>
+          <a class="more" href="/editorial/">Read the Editorial</a>
+        </div>
+        <PostCard post={lead} variant="feature" class="reveal" />
+        {others.length > 0 && (
+          <div class="latest__more">
+            {others.map((p, i) => <PostCard post={p} shape={i + 1} class="reveal" />)}
+          </div>
+        )}
+      </div>
+    </section>
+  )}
+
+  <!-- ============ Life Unfiltered ============ -->
+  <section id="life-unfiltered" class="section section--sage dome">
+    <div class="wrap lu">
+      <div class="lu__head reveal">
+        <p class="kicker">Life Unfiltered</p>
+        <h2>Real People. Real Stories. Real&nbsp;<em>Conversations.</em></h2>
+        <p class="lede">Everyone has a story, and sometimes the stories we least expect are the ones that change us most. We create space for honest conversations, remarkable journeys and perspectives that help us understand one another better.</p>
+      </div>
+      <p class="lu__quote reveal">“No pretence. No perfect lives. Just authentic experiences, lessons learned and the extraordinary strength of ordinary&nbsp;people.”</p>
+
+      <ul class="notes">
+        {notes.map((n) => (
+          <li class="note reveal">
+            <a href={`/topics/${n.topic}/`}>
+              <span class="tag">{TOPICS[n.topic]}</span>
+              <h3>{n.title}</h3>
+              <p>{n.text}</p>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <a class="more lu__more reveal" href="/life-unfiltered/">All stories</a>
+    </div>
+  </section>
+
+  <!-- ============ Watch & Experience ============ -->
+  <section id="watch" class="section section--cream dome">
+    <div class="wrap watch__head">
+      <div class="reveal">
+        <p class="kicker">Watch &amp; Experience</p>
+        <h2>Stories that strengthen. Moments that&nbsp;<em>inspire.</em></h2>
+      </div>
+      <p class="lede reveal">Original skits, short films, interviews and productions — life’s experiences on screen with humour, emotion and imagination. Laugh, reflect, and sometimes see a familiar situation in an entirely new light.</p>
+    </div>
+    <ul class="rail" aria-label="Videos">
+      {screens.map((s, i) => (
+        <li class:list={['screen', 'reveal', { 'screen--feature': i === 0 }]}>
+          <div class:list={['screen__frame', 'art', `art--${s.art}`]}><span class="play" aria-hidden="true"></span></div>
+          <span class="tag">{s.tag}</span>
+          <h3>{s.title}</h3>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <!-- ============ The Editorial ============ -->
+  <section id="editorial" class="section section--deep dome ed">
+    <div class="wrap ed__grid">
+      <div class="reveal">
+        <p class="kicker">The Editorial</p>
+        <h2>Ideas that challenge. Words that inspire&nbsp;<em>change.</em></h2>
+        <p class="ed__text">We believe words have power — to question, educate, challenge assumptions and inspire meaningful change. Our editorial space explores the issues shaping our society, and the ideas that could change it for the better.</p>
+        <a class="btn btn--gold" href="/editorial/">Read the Editorial</a>
+      </div>
+      <div class="ed__side">
+        <blockquote class="reveal">We may not have all the answers, but we believe meaningful change often begins when someone is willing to ask the right&nbsp;questions.</blockquote>
+        <ul class="cloud reveal" aria-label="Topics we write about">
+          {SECTION_TOPICS.editorial.map((t) => <li><a href={`/topics/${t}/`}>{TOPICS[t]}</a></li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ About ============ -->
+  <section id="about" class="section section--cream dome">
+    <div class="wrap about">
+      <div class="about__head reveal">
+        <p class="kicker">About Us</p>
+        <h2>Our story. Our faith. Our&nbsp;<em>purpose.</em></h2>
+        <p class="lede">TBSL Media was born from a conviction that every life has value, every story deserves to be heard and everyone deserves the opportunity to flourish. Rooted in Christian faith and guided by love, compassion and service to humanity, we are building a platform that goes beyond storytelling.</p>
+      </div>
+      <ul class="pillars">
+        <li class="pillar reveal">
+          <span class="pillar__mark" aria-hidden="true">✦</span>
+          <h3>Strengthening Families</h3>
+          <p>Supporting families with encouragement, resources and stories that remind them they are not alone.</p>
+        </li>
+        <li class="pillar reveal">
+          <span class="pillar__mark" aria-hidden="true">✦</span>
+          <h3>Empowering Young People</h3>
+          <p>Helping young people discover their purpose, develop practical and creative skills, and access opportunities for a brighter future.</p>
+        </li>
+        <li class="pillar reveal">
+          <span class="pillar__mark" aria-hidden="true">✦</span>
+          <h3>Communities Worldwide</h3>
+          <p>A vision that reaches across borders, inspiring hope and supporting positive transformation around the world.</p>
+        </li>
+      </ul>
+      <div class="partner reveal">
+        <p>Our faith-based foundation is made possible with the support of valued partners and supporters. <strong>Want to walk with us?</strong></p>
+        <a class="btn btn--ghost" href={partner}>Partner with us</a>
+      </div>
+    </div>
+    <div class="wrap nl-wrap"><Newsletter /></div>
+  </section>
+</Base>
+
+<style>
+  /* ---- The Beautiful Side: offset heading, staggered themes ---- */
+  .bs { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 24px; }
+  .bs__head { grid-column: 1 / 9; }
+  .bs__lede { grid-column: 7 / 13; margin-top: 28px; }
+  .themes { grid-column: 1 / -1; list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(20px, 3vw, 40px); margin-top: clamp(60px, 8vw, 110px); }
+  .theme:nth-child(2) { margin-top: 90px; }
+  .theme:nth-child(3) { margin-top: 30px; }
+  .theme:nth-child(4) { margin-top: 120px; }
+  .theme a { display: block; text-decoration: none; }
+  .theme__art { aspect-ratio: 1; border-radius: var(--shape); margin-bottom: 26px; transition: border-radius 1s var(--ease), transform .8s var(--spring); }
+  .theme a:hover .theme__art { border-radius: var(--blob-3); transform: rotate(-4deg) scale(1.03); }
+  .theme h3 { margin-bottom: 8px; }
+  .theme p { color: var(--muted); font-size: 15px; }
+  .bs__more { grid-column: 1 / -1; justify-self: end; margin-top: 48px; }
+
+  /* ---- Latest posts ---- */
+  .latest__head { display: flex; justify-content: space-between; align-items: end; gap: 20px; flex-wrap: wrap; margin-bottom: clamp(40px, 5vw, 70px); }
+  .latest__more { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(24px, 4vw, 56px); margin-top: clamp(70px, 9vw, 120px); align-items: start; }
+  .latest__more > :global(:nth-child(2)) { margin-top: 70px; }
+  .latest__more > :global(:nth-child(3)) { margin-top: 20px; }
+
+  /* ---- Life Unfiltered: big quote, pinned notes ---- */
+  .lu { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 24px; }
+  .lu__head { grid-column: 1 / 8; }
+  .lu__head h2 { margin-bottom: 28px; }
+  .lu__quote {
+    grid-column: 8 / 13; align-self: end;
+    font-family: var(--serif); font-style: italic; font-size: clamp(26px, 2.6vw, 38px); line-height: 1.22;
+    color: var(--green); padding-left: 24px; border-left: 2px solid var(--gold);
+    transform: translateY(40px);
+  }
+  .notes { grid-column: 1 / -1; list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(20px, 3vw, 40px); margin-top: clamp(70px, 9vw, 130px); }
+  .note a {
+    display: flex; flex-direction: column; gap: 12px; min-height: 280px; text-decoration: none;
+    background: #fff; padding: clamp(28px, 3vw, 44px); border-radius: 28px;
+    box-shadow: 0 24px 50px -36px rgba(1,39,22,.45);
+    transform: rotate(var(--rot)); transition: transform .6s var(--spring), box-shadow .6s;
+  }
+  .note:nth-child(1) { --rot: -2deg; }
+  .note:nth-child(2) { --rot: 1.5deg; margin-top: 60px; }
+  .note:nth-child(3) { --rot: -1deg; margin-top: 16px; }
+  .note a:hover { transform: rotate(0) translateY(-6px); box-shadow: 0 34px 60px -36px rgba(1,39,22,.55); }
+  .note h3 { font-size: clamp(28px, 2.6vw, 36px); }
+  .note p { color: var(--muted); font-size: 15px; }
+  .lu__more { grid-column: 1 / -1; justify-self: center; margin-top: 56px; }
+
+  /* ---- Watch: a sideways rail you can swipe ---- */
+  .watch__head { display: grid; grid-template-columns: 1.2fr 1fr; gap: 24px clamp(32px, 6vw, 96px); align-items: end; margin-bottom: clamp(44px, 6vw, 72px); }
+  .rail {
+    list-style: none; display: flex; gap: clamp(16px, 2vw, 28px);
+    overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+    padding: 10px max(var(--gutter), calc((100vw - var(--wrap)) / 2 + var(--gutter))) 30px;
+    scroll-padding-inline: max(var(--gutter), calc((100vw - var(--wrap)) / 2 + var(--gutter)));
+  }
+  .rail::-webkit-scrollbar { display: none; }
+  .screen { flex: 0 0 clamp(260px, 30vw, 380px); scroll-snap-align: start; }
+  .screen--feature { flex-basis: clamp(300px, 56vw, 760px); }
+  .screen__frame { aspect-ratio: 4 / 5; border-radius: 32px; display: grid; place-items: center; margin-bottom: 18px; }
+  .screen--feature .screen__frame { aspect-ratio: auto; height: calc(100% - 92px); min-height: 300px; border-radius: 32px 160px 32px 32px; }
+  .screen h3 { margin-top: 4px; }
+  .screen--feature h3 { font-size: clamp(30px, 3.4vw, 44px); }
+  .play {
+    position: relative; z-index: 1;
+    width: 72px; height: 72px; border-radius: 50%;
+    border: 1.5px solid var(--green);
+    background: rgba(251,248,240,.7);
+    backdrop-filter: blur(6px);
+    transition: transform .5s var(--spring), background .4s;
+  }
+  .play::after {
+    content: ""; position: absolute; left: 54%; top: 50%; transform: translate(-50%, -50%);
+    border-left: 16px solid var(--green); border-top: 10px solid transparent; border-bottom: 10px solid transparent;
+  }
+  .screen:hover .play { transform: scale(1.12); background: var(--cream); }
+  .screen--feature .play { width: 96px; height: 96px; }
+
+  /* ---- Editorial: the one dark band ---- */
+  .ed__grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(48px, 8vw, 120px); align-items: start; }
+  .ed__text { font-size: 18px; margin: 28px 0 36px; max-width: 52ch; }
+  .ed .kicker { color: var(--gold-soft); }
+  .ed blockquote {
+    font-family: var(--serif); font-style: italic; font-size: clamp(28px, 2.8vw, 40px); line-height: 1.22;
+    color: var(--cream); margin-top: 20px;
+  }
+  .ed blockquote::before { content: "“"; display: block; font-size: 3em; line-height: .6; color: var(--gold); margin-bottom: 4px; }
+  .cloud { list-style: none; display: flex; flex-wrap: wrap; gap: 12px; margin-top: 48px; }
+  .cloud a {
+    display: inline-block; padding: 10px 20px; border-radius: 999px;
+    border: 1px solid rgba(221,191,134,.4); color: var(--gold-pale); text-decoration: none;
+    font-family: var(--serif); font-size: clamp(19px, 1.6vw, 23px);
+    transition: background .3s, color .3s, transform .5s var(--spring);
+  }
+  .cloud li:nth-child(3n+1) a { font-size: clamp(22px, 2vw, 28px); font-style: italic; }
+  .cloud li:nth-child(even) a { transform: translateY(6px); }
+  .cloud a:hover { background: var(--gold); color: var(--green-ink); transform: rotate(-3deg) scale(1.05); }
+
+  /* ---- About ---- */
+  .about { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(40px, 7vw, 110px); align-items: start; }
+  .about__head h2 { margin-bottom: 28px; }
+  .pillars { list-style: none; display: grid; gap: 22px; padding-top: 12px; }
+  .pillar { position: relative; padding: 28px 32px 28px 76px; background: var(--paper); border-radius: 28px; }
+  .pillar:nth-child(2) { margin-left: clamp(0px, 4vw, 60px); border-radius: 28px 90px 28px 28px; }
+  .pillar:nth-child(3) { margin-left: clamp(0px, 2vw, 24px); }
+  .pillar__mark { position: absolute; left: 32px; top: 30px; color: var(--gold); font-size: 22px; }
+  .pillar h3 { margin-bottom: 8px; }
+  .pillar p { color: var(--muted); font-size: 16px; }
+  .partner {
+    grid-column: 1 / -1;
+    display: flex; align-items: center; justify-content: space-between; gap: 24px 40px; flex-wrap: wrap;
+    padding-top: 40px; border-top: 1px solid rgba(3,83,47,.14);
+  }
+  .partner p { font-family: var(--serif); font-size: clamp(24px, 2.2vw, 32px); line-height: 1.3; color: var(--green); max-width: 40ch; }
+  .partner strong { font-weight: 600; font-style: italic; color: var(--gold); }
+  .nl-wrap { margin-top: clamp(80px, 10vw, 140px); }
+
+  /* ---- Responsive ---- */
+  @media (max-width: 1080px) {
+    .themes { grid-template-columns: repeat(2, 1fr); }
+    .theme:nth-child(n) { margin-top: 0; }
+    .theme:nth-child(even) { margin-top: 70px; }
+  }
+  @media (max-width: 860px) {
+    .bs__head, .bs__lede, .lu__head, .lu__quote { grid-column: 1 / -1; }
+    .lu__quote { transform: none; margin-top: 36px; }
+    .notes, .latest__more { grid-template-columns: 1fr; }
+    .note:nth-child(n), .latest__more > :global(*) { margin-top: 0 !important; }
+    .note a { min-height: 0; }
+    .watch__head, .ed__grid, .about { grid-template-columns: 1fr; }
+    .screen--feature .screen__frame { height: auto; aspect-ratio: 4 / 5; min-height: 0; }
+  }
+  @media (max-width: 560px) {
+    .themes { grid-template-columns: 1fr 1fr; gap: 18px; }
+    .theme p { display: none; }
+    .theme h3 { font-size: 21px; }
+    .pillar:nth-child(n) { margin-left: 0; }
+  }
+</style>

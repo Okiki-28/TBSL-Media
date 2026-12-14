@@ -2,11 +2,56 @@
 
 *There's a beautiful side to that situation. Find it.*
 
-Static one-page site: `index.html`, `css/styles.css`, `js/main.js`, `assets/`. No build step — open `index.html` or serve the folder.
+Built with [Astro](https://astro.build). Pages are generated as plain HTML at build time; there is no server or database.
 
-Hosted with GitHub Pages from the `main` branch (root).
+## Running it
+
+```sh
+npm install
+npm run dev       # http://localhost:4321, reloads as you edit
+npm run build     # builds the site into dist/
+npm run preview   # serves dist/ to check a build
+```
+
+## Writing a post
+
+Add a Markdown file to `src/content/posts/`. The file name becomes the address, so `ten-minutes-on-the-doorstep.md` is published at `/the-beautiful-side/ten-minutes-on-the-doorstep/`.
+
+```md
+---
+title: Ten Minutes on the Doorstep
+description: One or two sentences, shown on cards and when the link is shared.
+date: 2026-12-09
+section: the-beautiful-side      # the-beautiful-side | life-unfiltered | editorial
+topics: [little-joys, wellbeing] # see TOPICS in src/data/site.ts
+cover: ./images/doorstep.jpg     # optional, path relative to this file
+coverAlt: Morning light on a front step
+featured: true                   # optional: lead story on the homepage
+draft: true                      # optional: only visible in `npm run dev`
+author: TBSL Media               # optional
+---
+
+The post itself, in Markdown. `> quote` becomes a large pull quote.
+```
+
+If a field is missing or misspelt, the build stops and says which file and field is wrong. Posts without a cover get an illustrated placeholder.
+
+## Where things are
+
+| | |
+|---|---|
+| `src/data/site.ts` | Site name, email, navigation, sections and topics |
+| `src/content/posts/` | Blog posts |
+| `src/pages/` | Pages: home, `[section]/` listings and articles, `topics/`, RSS |
+| `src/components/` | Hero, nav, footer, post cards, newsletter |
+| `src/styles/global.css` | Colours, type and shared styles |
+| `public/` | Files served as-is (favicon, share image, CNAME) |
+
+## Publishing
+
+Pushing to `main` runs `.github/workflows/deploy.yml`, which builds the site and publishes it to GitHub Pages. In the repository's **Settings → Pages**, **Source** must be set to **GitHub Actions**.
 
 ## Before launch
-- Replace the placeholder email `hello@tbslmedia.com` (marked `TODO` in `index.html`).
-- Swap the newsletter `mailto:` button for a real sign-up form.
-- Replace the illustrated placeholders with photography and video.
+- Replace the placeholder email `hello@tbslmedia.com` in `src/data/site.ts`.
+- Swap the newsletter `mailto:` button (`src/components/Newsletter.astro`) for a real sign-up form.
+- Replace the sample posts and the illustrated placeholders with real writing, photography and video.

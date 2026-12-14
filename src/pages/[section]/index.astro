@@ -1,0 +1,33 @@
+---
+// /editorial/, /life-unfiltered/, /the-beautiful-side/
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import PostList from '../../components/PostList.astro';
+import Newsletter from '../../components/Newsletter.astro';
+import { SECTIONS, SECTION_IDS, SECTION_TOPICS, TOPICS, type SectionId } from '../../data/site';
+import { bySection, getPosts } from '../../lib/posts';
+
+export function getStaticPaths() {
+  return SECTION_IDS.map((section) => ({ params: { section } }));
+}
+
+const section = Astro.params.section as SectionId;
+const sec = SECTIONS[section];
+const posts = await getPosts(bySection(section));
+---
+<Base title={sec.label} description={sec.intro}>
+  <PageHead kicker={sec.label} title={sec.title} intro={sec.intro}>
+    <ul class="chips reveal" aria-label="Topics">
+      <li><a class="chip is-active" href={`/${section}/`} aria-current="page">Everything</a></li>
+      {SECTION_TOPICS[section].map((t) => <li><a class="chip" href={`/topics/${t}/`}>{TOPICS[t]}</a></li>)}
+    </ul>
+  </PageHead>
+  <div class="wrap">
+    <PostList posts={posts} />
+  </div>
+  <div class="wrap nl-wrap"><Newsletter /></div>
+</Base>
+
+<style>
+  .nl-wrap { margin-top: clamp(90px, 11vw, 160px); }
+</style>

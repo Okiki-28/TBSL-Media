@@ -1,0 +1,248 @@
+---
+// The dark-to-light hero: move around to find the beautiful side.
+import { SITE } from '../data/site';
+---
+<section class="hero" data-hero aria-labelledby="hero-title">
+  <!-- the ordinary side -->
+  <div class="hero__layer hero__ordinary">
+    <div class="hero__content">
+      <p class="hero__brand">{SITE.tagline} <small>{SITE.sub}</small></p>
+      <h1 id="hero-title" class="hero__title">There&rsquo;s a beautiful side to that&nbsp;situation.</h1>
+      <button class="hero__find" type="button" data-find>Find it.</button>
+    </div>
+    <p class="hero__hint" data-hint>Move to look around</p>
+  </div>
+
+  <!-- the beautiful side -->
+  <div class="hero__layer hero__beautiful" aria-hidden="true" data-beautiful>
+    <div class="hero__glow"></div>
+    <svg class="hero__arc" viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M40 290 C 300 120, 640 40, 980 230" />
+    </svg>
+    <div class="hero__content">
+      <p class="hero__brand">{SITE.tagline} <small>{SITE.sub}</small></p>
+      <p class="hero__title">There&rsquo;s a beautiful side to that&nbsp;situation.</p>
+      <span class="hero__find" data-find-text>Find it.</span>
+      <a class="hero__more" href="#the-beautiful-side" tabindex="-1">Keep looking <span aria-hidden="true">&darr;</span></a>
+    </div>
+  </div>
+  <p class="sr-only" aria-live="polite" data-live></p>
+  <div class="cursor" aria-hidden="true" data-cursor></div>
+</section>
+
+<script>
+  const $ = <T extends Element = HTMLElement>(s: string, el: ParentNode = document) => el.querySelector<T>(s)!;
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const touch = matchMedia('(hover: none)').matches;
+
+  const hero = $('[data-hero]');
+  const beautiful = $('[data-beautiful]');
+  const findBtn = $('[data-find]');
+  const findText = $('[data-find-text]');
+  const hint = $('[data-hint]');
+  const live = $('[data-live]');
+  const cursor = $('[data-cursor]');
+
+  if (touch) hint.textContent = 'Tap to look around';
+
+  const size = () => hero.getBoundingClientRect();
+  const baseRadius = () => { const b = size(); return Math.max(150, Math.min(b.width, b.height) * 0.26); };
+  const fullRadius = () => { const b = size(); return Math.hypot(b.width, b.height) * 1.6; };
+
+  let b = size();
+  let x = b.width / 2, y = b.height / 2, tx = x, ty = y;
+  let r = 0, tr = baseRadius();
+  let found = false, travelled = 0, lastMove = 0;
+  let lastX: number | null = null, lastY: number | null = null;
+  let heroVisible = true;
+  const start = performance.now();
+  const findDistance = () => Math.max(2400, innerWidth * 3);
+
+  function point(e: PointerEvent) {
+    if (found) return;
+    const rect = hero.getBoundingClientRect();
+    tx = e.clientX - rect.left;
+    ty = e.clientY - rect.top;
+    if (lastX !== null && lastY !== null) travelled += Math.hypot(tx - lastX, ty - lastY);
+    lastX = tx; lastY = ty;
+    lastMove = performance.now();
+    hint.style.opacity = '0';
+    if (travelled > findDistance()) reveal();
+  }
+
+  function reveal() {
+    if (found) return;
+    found = true;
+    hero.classList.add('is-found');
+    findText.textContent = 'You found it.';
+    tr = fullRadius();
+    beautiful.removeAttribute('aria-hidden');
+    beautiful.querySelectorAll('[tabindex="-1"]').forEach((el) => el.removeAttribute('tabindex'));
+    findBtn.setAttribute('tabindex', '-1');
+    cursor.classList.remove('is-on', 'is-big');
+    live.textContent = 'You found it. Keep scrolling to explore TBSL Media.';
+  }
+
+  hero.addEventListener('pointermove', point, { passive: true });
+  hero.addEventListener('pointerdown', point, { passive: true });
+  findBtn.addEventListener('click', reveal);
+
+  if (!touch) {
+    hero.addEventListener('pointermove', (e) => {
+      if (found) return;
+      cursor.style.transform = `translate(${e.clientX}px, ${e.clientY}px)`;
+      cursor.classList.add('is-on');
+    }, { passive: true });
+    hero.addEventListener('pointerleave', () => cursor.classList.remove('is-on'));
+    findBtn.addEventListener('pointerenter', () => cursor.classList.add('is-big'));
+    findBtn.addEventListener('pointerleave', () => cursor.classList.remove('is-big'));
+  }
+
+  // Scrolling past the hero counts as finding it.
+  new IntersectionObserver(([e]) => {
+    heroVisible = e.isIntersecting;
+    if (!e.isIntersecting) reveal();
+  }, { threshold: 0 }).observe(hero);
+
+  addEventListener('resize', () => { b = size(); tr = found ? fullRadius() : baseRadius(); });
+
+  function frame(now: number) {
+    if (heroVisible || r < tr - 1) {
+      // When nobody is moving, the light wanders by itself — a hint something is hidden.
+      if (!found && now - lastMove > 2500 && !reduceMotion) {
+        const t = (now - start) / 1000;
+        tx = b.width * (0.5 + 0.3 * Math.sin(t * 0.35));
+        ty = b.height * (0.52 + 0.2 * Math.sin(t * 0.5 + 1.2));
+      }
+      const k = reduceMotion ? 1 : found ? 0.06 : 0.12;
+      x += (tx - x) * k;
+      y += (ty - y) * k;
+      r += (tr - r) * (reduceMotion ? 1 : found ? 0.035 : 0.06);
+      hero.style.setProperty('--x', x + 'px');
+      hero.style.setProperty('--y', y + 'px');
+      hero.style.setProperty('--r', r + 'px');
+    }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+</script>
+
+<style>
+  .hero {
+    --x: 50%; --y: 50%; --r: 0px;
+    position: relative;
+    height: 100vh; height: 100svh;
+    min-height: 560px;
+    overflow: hidden;
+    background: var(--night);
+    cursor: none;
+  }
+  @media (hover: none) { .hero { cursor: auto; } }
+
+  .hero__layer {
+    position: absolute; inset: 0;
+    display: grid; place-items: center;
+    padding: calc(var(--nav-h) + 24px) var(--gutter) 64px;
+    text-align: center;
+  }
+  .hero__content { position: relative; max-width: 1100px; display: flex; flex-direction: column; align-items: center; }
+
+  .hero__brand {
+    display: flex; flex-direction: column; gap: 6px; margin-bottom: 30px;
+    font-size: 12px; font-weight: 600; letter-spacing: .24em; text-transform: uppercase;
+  }
+  .hero__brand small {
+    font-family: var(--serif); font-style: italic; font-weight: 500;
+    font-size: 15px; letter-spacing: .04em; text-transform: none; color: var(--gold);
+  }
+
+  .hero__title {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: clamp(40px, 8.2vw, 128px);
+    line-height: .98;
+    letter-spacing: -0.015em;
+    max-width: 13ch;
+  }
+  .hero__find {
+    margin-top: .35em;
+    font-family: var(--serif); font-style: italic; font-weight: 500;
+    font-size: clamp(34px, 5.4vw, 84px);
+    line-height: 1.1;
+    background: none; border: 0; color: inherit; cursor: inherit;
+  }
+
+  /* the ordinary side */
+  .hero__ordinary { color: #4d524d; background: radial-gradient(120% 80% at 50% 40%, #1a201c 0%, var(--night) 70%); }
+  .hero__ordinary .hero__brand, .hero__ordinary .hero__brand small { color: #4a4f4a; }
+  .hero__ordinary .hero__title { color: #343a35; }
+  .hero__ordinary .hero__find { color: #5a5f59; transition: opacity .4s; }
+  .hero__hint {
+    position: absolute; left: 0; right: 0; bottom: 32px;
+    font-size: 11px; font-weight: 600; letter-spacing: .3em; text-transform: uppercase;
+    color: #4d524d; transition: opacity .8s;
+  }
+
+  /* the beautiful side */
+  .hero__beautiful {
+    background: var(--cream);
+    color: var(--green);
+    pointer-events: none;
+    -webkit-mask-image: radial-gradient(circle var(--r) at var(--x) var(--y), #000 0%, #000 50%, transparent 100%);
+            mask-image: radial-gradient(circle var(--r) at var(--x) var(--y), #000 0%, #000 50%, transparent 100%);
+  }
+  .hero__beautiful .hero__title { color: var(--green); }
+  .hero__beautiful .hero__find { color: var(--gold); }
+  .hero__glow {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(55vmax 40vmax at 50% 108%, rgba(221,191,134,.65) 0%, transparent 65%),
+      radial-gradient(40vmax 30vmax at 12% 10%, rgba(241,227,196,.9) 0%, transparent 70%),
+      radial-gradient(40vmax 30vmax at 90% 20%, rgba(3,83,47,.07) 0%, transparent 70%);
+    animation: breathe 9s ease-in-out infinite alternate;
+  }
+  @keyframes breathe { to { transform: scale(1.06); opacity: .85; } }
+
+  .hero__arc {
+    position: absolute; left: 8%; right: 8%; top: 16%;
+    width: 84%; height: 26%;
+    fill: none; stroke: var(--gold); stroke-width: 2.2; stroke-linecap: round;
+    vector-effect: non-scaling-stroke;
+  }
+  .hero__arc path { stroke-dasharray: 1400; stroke-dashoffset: 1400; }
+
+  .hero__more {
+    position: absolute; top: 100%; left: 50%; margin-left: -6em; width: 12em; margin-top: 28px;
+    font-size: 12px; font-weight: 600; letter-spacing: .26em; text-transform: uppercase;
+    color: var(--green); text-decoration: none;
+    opacity: 0; transform: translateY(10px);
+    transition: opacity 1s 1s, transform 1s 1s var(--ease);
+  }
+
+  /* found */
+  .hero.is-found { cursor: auto; }
+  .hero.is-found .hero__beautiful { pointer-events: auto; }
+  .hero.is-found .hero__arc path { animation: draw 2.4s .5s var(--ease) forwards; }
+  .hero.is-found .hero__more { opacity: 1; transform: none; }
+  .hero.is-found .hero__hint { opacity: 0; }
+  .hero.is-found .hero__ordinary .hero__find { opacity: 0; }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+
+  /* custom cursor ring (desktop, hero only) */
+  .cursor {
+    position: fixed; left: 0; top: 0; z-index: 60;
+    width: 16px; height: 16px; margin: -8px 0 0 -8px;
+    border: 1px solid var(--gold-soft); border-radius: 50%;
+    pointer-events: none; opacity: 0;
+    transition: opacity .3s, width .3s, height .3s, margin .3s;
+  }
+  .cursor.is-on { opacity: 1; }
+  .cursor.is-big { width: 48px; height: 48px; margin: -24px 0 0 -24px; }
+  @media (hover: none) { .cursor { display: none; } }
+
+  @media (max-width: 560px) { .hero__brand { font-size: 10px; letter-spacing: .2em; } }
+  @media (prefers-reduced-motion: reduce) {
+    .hero__glow { animation: none; }
+    .hero.is-found .hero__arc path { animation: none; stroke-dashoffset: 0; }
+  }
+</style>

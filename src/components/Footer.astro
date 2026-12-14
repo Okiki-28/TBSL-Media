@@ -1,0 +1,54 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/logo.png';
+import { NAV, SITE } from '../data/site';
+---
+<footer class="footer section--sage dome">
+  <div class="wrap footer__inner">
+    <div class="footer__brand">
+      <Image src={logo} alt="TBSL Media" width={220} />
+      <p class="footer__line">{SITE.tagline} <small>{SITE.sub}</small></p>
+    </div>
+    <nav class="footer__nav" aria-label="Footer">
+      <p class="kicker">Explore</p>
+      <ul>
+        {NAV.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+      </ul>
+    </nav>
+    <div class="footer__contact">
+      <p class="kicker">Say hello</p>
+      <a class="footer__email" href={`mailto:${SITE.email}`}>{SITE.email}</a>
+      <a class="footer__rss" href="/rss.xml">RSS feed</a>
+    </div>
+  </div>
+  <div class="wrap footer__base">
+    <span>&copy; {new Date().getFullYear()} {SITE.name}. All rights reserved.</span>
+    <a href="#main">Back to top &uarr;</a>
+  </div>
+</footer>
+
+<style>
+  .footer { position: relative; color: var(--muted); padding: clamp(80px, 10vw, 130px) 0 32px; margin-top: clamp(40px, 7vw, 110px); }
+  .footer > * { position: relative; z-index: 1; }
+  .footer__inner { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 48px; align-items: start; }
+  .footer__brand img { width: 200px; height: auto; margin-bottom: 24px; }
+  .footer__line { font-family: var(--serif); font-size: 26px; line-height: 1.2; color: var(--green); }
+  .footer__line small { display: block; font-style: italic; font-size: 18px; color: var(--gold); }
+  .footer ul { list-style: none; display: grid; gap: 6px; }
+  .footer a { text-decoration: none; transition: color .3s; }
+  .footer a:hover { color: var(--gold); }
+  .footer__nav a { font-family: var(--serif); font-size: 21px; color: var(--green); }
+  .footer__contact { display: grid; gap: 10px; justify-items: start; }
+  .footer__email { font-family: var(--serif); font-size: 24px; color: var(--green); }
+  .footer__rss { font-size: 13px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; }
+  .footer__base {
+    margin-top: 72px; padding-top: 24px; border-top: 1px solid rgba(3,83,47,.12);
+    display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    font-size: 13px;
+  }
+  @media (max-width: 860px) {
+    .footer__inner { grid-template-columns: 1fr 1fr; }
+    .footer__brand { grid-column: 1 / -1; }
+  }
+  @media (max-width: 520px) { .footer__inner { grid-template-columns: 1fr; } }
+</style>

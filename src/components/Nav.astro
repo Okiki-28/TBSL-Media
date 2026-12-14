@@ -1,0 +1,104 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/logo.png';
+import { NAV } from '../data/site';
+
+const path = Astro.url.pathname;
+const isActive = (href: string) => !href.includes('#') && path.startsWith(href);
+---
+<header class="nav" data-nav>
+  <div class="nav__inner">
+    <a class="nav__logo" href="/" aria-label="TBSL Media — home">
+      <Image src={logo} alt="TBSL Media" width={200} loading="eager" />
+    </a>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-links" data-nav-toggle>
+      <span></span><span></span><span class="sr-only">Menu</span>
+    </button>
+    <nav id="nav-links" class="nav__links" aria-label="Main">
+      {NAV.map((l) => (
+        <a href={l.href} class:list={{ 'is-active': isActive(l.href) }} aria-current={isActive(l.href) ? 'page' : undefined}>{l.label}</a>
+      ))}
+    </nav>
+  </div>
+</header>
+
+<script>
+  const nav = document.querySelector<HTMLElement>('[data-nav]')!;
+  const toggle = nav.querySelector<HTMLButtonElement>('[data-nav-toggle]')!;
+  const close = () => { nav.classList.remove('is-open'); toggle.setAttribute('aria-expanded', 'false'); };
+
+  toggle.addEventListener('click', () => {
+    const open = nav.classList.toggle('is-open');
+    toggle.setAttribute('aria-expanded', String(open));
+  });
+  nav.querySelectorAll('.nav__links a').forEach((a) => a.addEventListener('click', close));
+  addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
+
+  const onScroll = () => nav.classList.toggle('is-scrolled', scrollY > 10);
+  addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+</script>
+
+<style>
+  /* A floating, rounded bar rather than a full-width strip */
+  .nav {
+    position: fixed; z-index: 50;
+    top: 14px; left: 50%; transform: translateX(-50%);
+    width: min(1320px, calc(100% - 28px));
+    height: calc(var(--nav-h) - 28px);
+    background: rgba(251, 248, 240, .94);
+    backdrop-filter: blur(14px) saturate(1.2);
+    -webkit-backdrop-filter: blur(14px) saturate(1.2);
+    border: 1px solid rgba(3, 83, 47, .08);
+    border-radius: 999px;
+    transition: box-shadow .4s, top .4s var(--ease);
+  }
+  .nav.is-scrolled { box-shadow: 0 18px 50px -28px rgba(1, 39, 22, .55); top: 10px; }
+  .nav__inner {
+    height: 100%; padding: 0 12px 0 26px;
+    display: flex; align-items: center; justify-content: space-between; gap: 24px;
+  }
+  .nav__logo img { height: 46px; width: auto; }
+  .nav__links { display: flex; gap: 4px; }
+  .nav__links a {
+    font-size: 13px; font-weight: 600; letter-spacing: .06em;
+    color: var(--green); text-decoration: none;
+    padding: 10px 16px; border-radius: 999px;
+    transition: background .3s, color .3s;
+  }
+  .nav__links a:hover { background: rgba(3, 83, 47, .07); }
+  .nav__links a.is-active { background: var(--green); color: var(--cream); }
+
+  .nav__toggle { display: none; }
+
+  @media (max-width: 980px) {
+    :root { --nav-h: 84px; }
+    .nav__inner { padding: 0 8px 0 20px; }
+    .nav__logo img { height: 40px; }
+    .nav__toggle {
+      display: grid; place-content: center; gap: 7px;
+      width: 44px; height: 44px; background: none; border: 0; cursor: pointer; border-radius: 50%;
+    }
+    .nav__toggle span:not(.sr-only) { display: block; width: 24px; height: 1.5px; background: var(--green); transition: transform .35s var(--ease); }
+    .nav.is-open .nav__toggle span:nth-child(1) { transform: translateY(4.25px) rotate(45deg); }
+    .nav.is-open .nav__toggle span:nth-child(2) { transform: translateY(-4.25px) rotate(-45deg); }
+    .nav__links {
+      position: absolute; top: calc(100% + 10px); left: 0; right: 0;
+      flex-direction: column; gap: 0;
+      background: var(--cream);
+      padding: 14px 24px 22px;
+      border-radius: 28px;
+      border: 1px solid rgba(3, 83, 47, .08);
+      box-shadow: 0 30px 60px -30px rgba(1, 39, 22, .45);
+      transform: translateY(-10px) scale(.98); transform-origin: top; opacity: 0; visibility: hidden;
+      transition: transform .4s var(--spring), opacity .3s, visibility .3s;
+    }
+    .nav.is-open .nav__links { transform: none; opacity: 1; visibility: visible; }
+    .nav__links a {
+      font-family: var(--serif); font-size: 28px; font-weight: 500; letter-spacing: 0;
+      padding: 12px 4px; border-radius: 0; border-bottom: 1px solid rgba(3, 83, 47, .08);
+    }
+    .nav__links a:last-child { border-bottom: 0; }
+    .nav__links a.is-active { background: none; color: var(--gold); }
+  }
+</style>

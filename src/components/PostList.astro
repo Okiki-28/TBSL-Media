@@ -1,0 +1,46 @@
+---
+// A page of posts: the newest one large, the rest in a loose, staggered grid.
+import PostCard from './PostCard.astro';
+import type { Post } from '../lib/posts';
+
+interface Props { posts: Post[]; empty?: string }
+const { posts, empty = 'New stories are on their way. Check back soon.' } = Astro.props;
+const [first, ...rest] = posts;
+---
+{first ? (
+  <div class="pl">
+    <PostCard post={first} variant="feature" headingLevel={2} class="reveal" />
+    {rest.length > 0 && (
+      <div class="pl__grid">
+        {rest.map((p, i) => <PostCard post={p} shape={i} headingLevel={2} class="reveal" />)}
+      </div>
+    )}
+  </div>
+) : (
+  <p class="pl__empty reveal">{empty}</p>
+)}
+
+<style>
+  .pl__grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: clamp(48px, 6vw, 80px) clamp(24px, 4vw, 56px);
+    margin-top: clamp(70px, 9vw, 130px); align-items: start;
+  }
+  /* push the middle column down so rows don't line up like a spreadsheet */
+  .pl__grid > :global(:nth-child(3n+2)) { margin-top: 70px; }
+  .pl__grid :global(h2) { font-size: clamp(24px, 2.2vw, 30px); line-height: 1.15; }
+  .pl :global(.pc--feature h2) { font-size: clamp(36px, 4.4vw, 62px); line-height: 1.02; }
+  .pl__empty {
+    font-family: var(--serif); font-style: italic; font-size: clamp(24px, 2.4vw, 32px); color: var(--muted);
+    padding: 60px 0; text-align: center;
+  }
+  @media (max-width: 960px) {
+    .pl__grid { grid-template-columns: 1fr 1fr; }
+    .pl__grid > :global(:nth-child(n)) { margin-top: 0; }
+    .pl__grid > :global(:nth-child(even)) { margin-top: 60px; }
+  }
+  @media (max-width: 600px) {
+    .pl__grid { grid-template-columns: 1fr; }
+    .pl__grid > :global(:nth-child(n)) { margin-top: 0; }
+  }
+</style>

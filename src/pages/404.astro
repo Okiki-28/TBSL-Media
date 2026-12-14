@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Page not found">
+  <section class="nf wrap">
+    <p class="kicker">Page not found</p>
+    <h1>This page wandered off. <em>There’s still a beautiful side.</em></h1>
+    <a class="btn btn--green" href="/">Back home</a>
+  </section>
+</Base>
+
+<style>
+  .nf { min-height: 80vh; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 32px; padding-top: var(--nav-h); }
+  .nf h1 { max-width: 16ch; }
+</style>

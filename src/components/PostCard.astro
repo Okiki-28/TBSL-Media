@@ -1,0 +1,79 @@
+---
+import { Image } from 'astro:assets';
+import { SECTIONS, TOPICS } from '../data/site';
+import { formatDate, postUrl, readingTime, type Post } from '../lib/posts';
+
+interface Props {
+  post: Post;
+  /** feature: big, side by side · card: picture on top · line: text only */
+  variant?: 'feature' | 'card' | 'line';
+  /** varies the picture's shape so a grid of cards doesn't look stamped out */
+  shape?: number;
+  headingLevel?: 2 | 3;
+  class?: string;
+}
+
+const { post, variant = 'card', shape = 0, headingLevel = 3, class: className } = Astro.props;
+const { title, description, date, section, topics, cover, coverAlt } = post.data;
+const H = (headingLevel === 2 ? "h2" : "h3") as "h2" | "h3";
+const shapes = ['leaf', 'blob-1', 'arch', 'blob-2', 'soft'];
+const shapeName = variant === 'feature' ? 'leaf' : shapes[shape % shapes.length];
+const label = topics[0] ? TOPICS[topics[0]] : SECTIONS[section].label;
+---
+<article class:list={['pc', `pc--${variant}`, className]}>
+  {variant !== 'line' && (
+    <a class:list={['pc__pic', `shape--${shapeName}`]} href={postUrl(post)} tabindex="-1" aria-hidden="true">
+      {cover
+        ? <Image src={cover} alt={coverAlt ?? ''} widths={[480, 800, 1200]} sizes="(max-width: 860px) 100vw, 50vw" />
+        : <div class:list={['art', `art--${SECTIONS[section].art}`]}></div>}
+    </a>
+  )}
+  <div class="pc__body">
+    <p class="pc__meta">
+      <span class="tag">{label}</span>
+      <span class="pc__date"><time datetime={date.toISOString()}>{formatDate(date)}</time> · {readingTime(post)} min read</span>
+    </p>
+    <H class="pc__title"><a href={postUrl(post)}>{title}</a></H>
+    {variant !== 'line' && <p class="pc__desc">{description}</p>}
+    {variant === 'feature' && <a class="more" href={postUrl(post)} aria-hidden="true" tabindex="-1">Read the story</a>}
+  </div>
+</article>
+
+<style>
+  .pc { position: relative; display: flex; flex-direction: column; gap: 22px; }
+  .pc__pic { display: block; overflow: hidden; aspect-ratio: 4 / 3; transition: border-radius .8s var(--ease), transform .6s var(--spring); }
+  .pc__pic :global(img), .pc__pic .art { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease); }
+  .pc:hover .pc__pic :global(img), .pc:hover .pc__pic .art { transform: scale(1.05); }
+  .pc:hover .pc__pic { transform: rotate(-1deg); }
+
+  .shape--leaf { border-radius: var(--leaf); }
+  .shape--blob-1 { border-radius: var(--blob-1); aspect-ratio: 1; }
+  .shape--blob-2 { border-radius: var(--blob-2); aspect-ratio: 1; }
+  .shape--arch { border-radius: 999px 999px 24px 24px; aspect-ratio: 4 / 5; }
+  .shape--soft { border-radius: 32px; }
+  .pc:hover .shape--blob-1 { border-radius: var(--blob-3); }
+  .pc:hover .shape--blob-2 { border-radius: var(--blob-4); }
+  .pc:hover .shape--leaf { border-radius: 160px 28px 160px 28px; }
+
+  .pc__meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; margin-bottom: 10px; }
+  .pc__date { font-size: 13px; color: var(--muted); }
+  .pc__title a { text-decoration: none; background: linear-gradient(var(--gold), var(--gold)) 0 100% / 0 1.5px no-repeat; transition: background-size .6s var(--ease); }
+  .pc:hover .pc__title a { background-size: 100% 1.5px; }
+  /* the whole card is clickable */
+  .pc__title a::after { content: ""; position: absolute; inset: 0; }
+  .pc__desc { margin-top: 12px; color: var(--muted); font-size: 16px; }
+
+  .pc--feature { display: grid; grid-template-columns: 1.15fr 1fr; gap: clamp(28px, 5vw, 72px); align-items: center; }
+  .pc--feature .pc__pic { aspect-ratio: 5 / 4; }
+  .pc--feature .pc__title { font-size: clamp(36px, 4.4vw, 62px); line-height: 1.02; }
+  .pc--feature .pc__desc { font-size: clamp(17px, 1.3vw, 19px); margin-bottom: 26px; max-width: 44ch; }
+  .pc--feature .more { position: relative; z-index: 1; }
+
+  .pc--line { padding: 22px 0; border-bottom: 1px solid rgba(3,83,47,.14); }
+  .pc--line .pc__title { font-size: clamp(24px, 2.2vw, 30px); }
+  .pc--line .pc__meta { margin-bottom: 6px; }
+
+  @media (max-width: 860px) {
+    .pc--feature { grid-template-columns: 1fr; }
+  }
+</style>

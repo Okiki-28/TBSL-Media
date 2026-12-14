@@ -1,0 +1,43 @@
+---
+import { SITE } from '../data/site';
+// TODO: swap the mailto for a real sign-up form (Buttondown, Kit, Substack…)
+const signup = `mailto:${SITE.email}?subject=${encodeURIComponent('Add me to A Little More Beautiful')}`;
+---
+<aside class="nl reveal" aria-labelledby="nl-title">
+  <div class="nl__blob" aria-hidden="true"></div>
+  <div class="nl__text">
+    <p class="kicker">Our newsletter</p>
+    <h2 id="nl-title">A Little More <em>Beautiful</em></h2>
+    <p>Uplifting stories, gentle reminders and a little hope, delivered to your inbox. Our first edition is on its way.</p>
+  </div>
+  <a class="btn btn--green" href={signup}>Join the list</a>
+</aside>
+
+<style>
+  .nl {
+    --reveal-rot: -1.5deg;
+    position: relative; overflow: hidden; isolation: isolate;
+    display: flex; align-items: center; justify-content: space-between; gap: 32px; flex-wrap: wrap;
+    background: var(--gold-pale); color: var(--green);
+    border-radius: 48px 160px 48px 160px;
+    padding: clamp(40px, 6vw, 80px) clamp(32px, 7vw, 100px);
+  }
+  .nl__blob {
+    position: absolute; z-index: -1; right: -8%; top: -40%;
+    width: min(560px, 60%); aspect-ratio: 1;
+    border: 1.5px solid var(--gold); border-radius: var(--blob-1);
+    animation: morph 14s ease-in-out infinite alternate;
+  }
+  .nl__blob::after {
+    content: ""; position: absolute; inset: 14%;
+    background: rgba(221,191,134,.35); border-radius: var(--blob-2);
+    animation: morph 11s ease-in-out infinite alternate-reverse;
+  }
+  @keyframes morph {
+    0% { border-radius: var(--blob-1); transform: rotate(0); }
+    50% { border-radius: var(--blob-3); }
+    100% { border-radius: var(--blob-4); transform: rotate(20deg); }
+  }
+  .nl h2 { font-size: clamp(36px, 4.4vw, 60px); margin-bottom: 12px; }
+  .nl p:not(.kicker) { color: #5b5a48; max-width: 46ch; }
+</style>

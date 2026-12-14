@@ -1,0 +1,25 @@
+---
+// Big heading at the top of listing pages.
+interface Props { kicker: string; title: string; intro?: string }
+const { kicker, title, intro } = Astro.props;
+---
+<header class="ph wrap">
+  <div class="ph__glow" aria-hidden="true"></div>
+  <p class="kicker reveal">{kicker}</p>
+  <h1 class="reveal" set:html={title} />
+  {intro && <p class="lede reveal">{intro}</p>}
+  <slot />
+</header>
+
+<style>
+  .ph { position: relative; isolation: isolate; padding-top: calc(var(--nav-h) + clamp(50px, 8vw, 110px)); padding-bottom: clamp(50px, 7vw, 90px); }
+  .ph h1 { max-width: 15ch; text-wrap: balance; }
+  .ph .lede { margin-top: 28px; margin-left: clamp(0px, 18vw, 260px); }
+  .ph__glow {
+    position: absolute; z-index: -1; right: -10%; top: 0; width: min(700px, 80vw); aspect-ratio: 1;
+    background: radial-gradient(closest-side, rgba(241,227,196,.9), transparent);
+    pointer-events: none;
+  }
+  .ph :global(.chips) { margin-top: 40px; }
+  @media (max-width: 760px) { .ph .lede { margin-left: 0; } }
+</style>
