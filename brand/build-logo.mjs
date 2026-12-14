@@ -97,13 +97,13 @@ function stacked(colors, { bg, tagline } = {}) {
   return { svg: svg(W, H, body, bg), W, H };
 }
 
-// favicon: gold sun on deep green tile
+// favicon: the bright logo's sun and horizon on a cream tile
 function icon() {
   const size = 120, s = (size - 22) / MARK_W;
   const y = (size - (50 + 7 - MARK_TOP) * s) / 2 - MARK_TOP * s;
   return svg(size, size,
-    `<rect width="${size}" height="${size}" rx="26" fill="${C.green}"/>` +
-    `<g transform="translate(${((size - MARK_W * s) / 2).toFixed(2)} ${y.toFixed(2)}) scale(${s})">${mark({ sun: C.goldSoft, ray: C.goldSoft, line: C.cream, reflections: false })}</g>`);
+    `<rect width="${size}" height="${size}" rx="26" fill="${C.cream}"/>` +
+    `<g transform="translate(${((size - MARK_W * s) / 2).toFixed(2)} ${y.toFixed(2)}) scale(${s})">${mark({ reflections: false })}</g>`);
 }
 
 fs.mkdirSync(out, { recursive: true });
