@@ -1,0 +1,24 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import PostList from '../../components/PostList.astro';
+import TagBar from '../../components/TagBar.astro';
+import Newsletter from '../../components/Newsletter.astro';
+import { BLOG } from '../../data/site';
+import { getPosts } from '../../lib/posts';
+
+const posts = await getPosts();
+---
+<Base title="Blog" description={BLOG.intro}>
+  <PageHead kicker="The Blog" title={BLOG.title} intro={BLOG.intro}>
+    <TagBar />
+  </PageHead>
+  <div class="wrap">
+    <PostList posts={posts} />
+  </div>
+  <div class="wrap nl-wrap"><Newsletter /></div>
+</Base>
+
+<style>
+  .nl-wrap { margin-top: clamp(90px, 11vw, 160px); }
+</style>

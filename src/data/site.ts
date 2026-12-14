@@ -12,15 +12,20 @@ export const SITE = {
 };
 
 export const NAV = [
-  { label: 'The Beautiful Side', href: '/the-beautiful-side/' },
-  { label: 'Life Unfiltered', href: '/life-unfiltered/' },
+  { label: 'Blog', href: '/blog/' },
   { label: 'Watch', href: '/#watch' },
-  { label: 'The Editorial', href: '/editorial/' },
   { label: 'About', href: '/#about' },
+  { label: 'Newsletter', href: '/#newsletter' },
 ];
 
-/** Every post belongs to one section; the section is the first part of its URL. */
-export const SECTIONS = {
+export const BLOG = {
+  title: 'Stories, reflections and ideas worth <em>sharing.</em>',
+  intro:
+    'Everything we write, in one place: little joys and encouragement, real people’s stories, and thoughtful pieces on the issues shaping our families and communities.',
+};
+
+/** Every post has exactly one category. Categories and tags each get a page at /blog/tag/<id>/. */
+export const CATEGORIES = {
   'the-beautiful-side': {
     label: 'The Beautiful Side',
     title: 'Look a little <em>closer.</em>',
@@ -44,11 +49,11 @@ export const SECTIONS = {
   },
 } as const;
 
-export type SectionId = keyof typeof SECTIONS;
-export const SECTION_IDS = Object.keys(SECTIONS) as [SectionId, ...SectionId[]];
+export type CategoryId = keyof typeof CATEGORIES;
+export const CATEGORY_IDS = Object.keys(CATEGORIES) as [CategoryId, ...CategoryId[]];
 
-/** Topics a post can be tagged with. Each gets a page at /topics/<id>/. */
-export const TOPICS = {
+/** Finer tags a post can carry, grouped by the category they usually go with. */
+export const TAGS = {
   // The Beautiful Side
   'little-joys': 'Little Joys',
   relationships: 'Family & Relationships',
@@ -69,11 +74,14 @@ export const TOPICS = {
   'around-the-world': 'Stories From Around the World',
 } as const;
 
-export type TopicId = keyof typeof TOPICS;
-export const TOPIC_IDS = Object.keys(TOPICS) as [TopicId, ...TopicId[]];
+export type TagId = keyof typeof TAGS;
+export const TAG_IDS = Object.keys(TAGS) as [TagId, ...TagId[]];
 
-/** Which topics are offered as filters on each section's page. */
-export const SECTION_TOPICS: Record<SectionId, TopicId[]> = {
+/** Label for any category or tag id. */
+export const tagLabel = (id: CategoryId | TagId) => (id in CATEGORIES ? CATEGORIES[id as CategoryId].label : TAGS[id as TagId]);
+
+/** Which tags are listed under each category on the blog. */
+export const CATEGORY_TAGS: Record<CategoryId, TagId[]> = {
   'the-beautiful-side': ['little-joys', 'relationships', 'wellbeing', 'personal-growth'],
   'life-unfiltered': ['conversations', 'resilience', 'perspectives'],
   editorial: [

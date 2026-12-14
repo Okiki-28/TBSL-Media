@@ -2,8 +2,8 @@
 title: Ten Minutes on the Doorstep
 description: A small habit for busy days — stepping outside, doing nothing in particular, and noticing what was there all along.
 date: 2026-12-09
-section: the-beautiful-side
-topics: [little-joys, wellbeing]
+category: the-beautiful-side
+tags: [little-joys, wellbeing]
 cover: ./images/doorstep.jpg
 coverAlt: A glass of tea glowing in warm morning light
 coverCredit: https://www.pexels.com/photo/glass-mug-2013749/

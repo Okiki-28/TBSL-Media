@@ -1,6 +1,6 @@
 ---
 import { Image } from 'astro:assets';
-import { SECTIONS, TOPICS } from '../data/site';
+import { CATEGORIES } from '../data/site';
 import { formatDate, postUrl, readingTime, type Post } from '../lib/posts';
 
 interface Props {
@@ -14,18 +14,18 @@ interface Props {
 }
 
 const { post, variant = 'card', shape = 0, headingLevel = 3, class: className } = Astro.props;
-const { title, description, date, section, topics, cover, coverAlt } = post.data;
+const { title, description, date, category, cover, coverAlt } = post.data;
 const H = (headingLevel === 2 ? "h2" : "h3") as "h2" | "h3";
 const shapes = ['leaf', 'blob-1', 'arch', 'blob-2', 'soft'];
 const shapeName = variant === 'feature' ? 'leaf' : shapes[shape % shapes.length];
-const label = topics[0] ? TOPICS[topics[0]] : SECTIONS[section].label;
+const label = CATEGORIES[category].label;
 ---
 <article class:list={['pc', `pc--${variant}`, className]}>
   {variant !== 'line' && (
     <a class:list={['pc__pic', `shape--${shapeName}`]} href={postUrl(post)} tabindex="-1" aria-hidden="true">
       {cover
         ? <Image src={cover} alt={coverAlt ?? ''} widths={[480, 800, 1200]} sizes="(max-width: 860px) 100vw, 50vw" />
-        : <div class:list={['art', `art--${SECTIONS[section].art}`]}></div>}
+        : <div class:list={['art', `art--${CATEGORIES[category].art}`]}></div>}
     </a>
   )}
   <div class="pc__body">

@@ -2,8 +2,8 @@
 title: Leadership Begins at the Kitchen Table
 description: Before young people lead teams, classrooms or communities, they learn what leadership looks like at home. What are we teaching without meaning to?
 date: 2026-12-01
-section: editorial
-topics: [leadership, youth-development, family-life]
+category: editorial
+tags: [leadership, youth-development, family-life]
 cover: ./images/kitchen-table.jpg
 coverAlt: Three generations of a family cooking together in a kitchen
 coverCredit: https://www.pexels.com/photo/father-cooking-in-the-kitchen-with-his-children-8507634/

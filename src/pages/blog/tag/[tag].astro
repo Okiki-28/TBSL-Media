@@ -1,0 +1,34 @@
+---
+// /blog/tag/<id>/ — posts in one category (e.g. editorial) or with one tag (e.g. family-life)
+import Base from '../../../layouts/Base.astro';
+import PageHead from '../../../components/PageHead.astro';
+import PostList from '../../../components/PostList.astro';
+import TagBar from '../../../components/TagBar.astro';
+import Newsletter from '../../../components/Newsletter.astro';
+import { CATEGORIES, CATEGORY_IDS, TAG_IDS, tagLabel, type CategoryId, type TagId } from '../../../data/site';
+import { byTag, getPosts } from '../../../lib/posts';
+
+export function getStaticPaths() {
+  return [...CATEGORY_IDS, ...TAG_IDS].map((tag) => ({ params: { tag } }));
+}
+
+const id = Astro.params.tag as CategoryId | TagId;
+const label = tagLabel(id);
+const category = id in CATEGORIES ? CATEGORIES[id as CategoryId] : null;
+const posts = await getPosts(byTag(id));
+const title = category ? category.title : label;
+const intro = category ? category.intro : `Posts tagged ${label}.`;
+---
+<Base title={`${label} — Blog`} description={category ? category.intro : `Posts about ${label.toLowerCase()} on the TBSL Media blog.`}>
+  <PageHead kicker={category ? `Blog · ${label}` : 'Blog · Tag'} title={title} intro={intro}>
+    <TagBar active={id} />
+  </PageHead>
+  <div class="wrap">
+    <PostList posts={posts} empty={`Nothing in ${label} yet — the first post is on its way.`} />
+  </div>
+  <div class="wrap nl-wrap"><Newsletter /></div>
+</Base>
+
+<style>
+  .nl-wrap { margin-top: clamp(90px, 11vw, 160px); }
+</style>

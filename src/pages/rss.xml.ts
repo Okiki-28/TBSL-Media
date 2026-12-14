@@ -1,6 +1,6 @@
 import rss from '@astrojs/rss';
 import type { APIContext } from 'astro';
-import { SITE, TOPICS } from '../data/site';
+import { CATEGORIES, SITE, TAGS } from '../data/site';
 import { getPosts, postUrl } from '../lib/posts';
 
 export async function GET(context: APIContext) {
@@ -15,7 +15,7 @@ export async function GET(context: APIContext) {
       pubDate: p.data.date,
       link: postUrl(p),
       author: p.data.author,
-      categories: p.data.topics.map((t) => TOPICS[t]),
+      categories: [CATEGORIES[p.data.category].label, ...p.data.tags.map((t) => TAGS[t])],
     })),
     customData: '<language>en-gb</language>',
   });

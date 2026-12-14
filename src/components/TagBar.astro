@@ -1,0 +1,37 @@
+---
+// Filter links for the blog: the three categories, then the tags that go with the chosen one.
+import { CATEGORIES, CATEGORY_IDS, CATEGORY_TAGS, TAGS, type CategoryId, type TagId } from '../data/site';
+import { tagUrl } from '../lib/posts';
+
+interface Props { active?: CategoryId | TagId }
+const { active } = Astro.props;
+
+// The category whose tags are shown: the active category, or the one the active tag belongs to.
+const openCategory = active && (active in CATEGORIES
+  ? (active as CategoryId)
+  : CATEGORY_IDS.find((c) => CATEGORY_TAGS[c].includes(active as TagId)));
+const current = (on: boolean) => (on ? 'page' : undefined);
+---
+<nav class="tb" aria-label="Filter posts">
+  <ul class="chips tb__cats">
+    <li><a class:list={['chip', { 'is-active': !active }]} href="/blog/" aria-current={current(!active)}>All posts</a></li>
+    {CATEGORY_IDS.map((c) => (
+      <li><a class:list={['chip', { 'is-active': active === c }]} href={tagUrl(c)} aria-current={current(active === c)}>{CATEGORIES[c].label}</a></li>
+    ))}
+  </ul>
+  {openCategory && (
+    <ul class="chips tb__tags" aria-label={`Tags in ${CATEGORIES[openCategory].label}`}>
+      {CATEGORY_TAGS[openCategory].map((t) => (
+        <li><a class:list={['chip', 'chip--small', { 'is-active': active === t }]} href={tagUrl(t)} aria-current={current(active === t)}>{TAGS[t]}</a></li>
+      ))}
+    </ul>
+  )}
+</nav>
+
+<style>
+  .tb { display: grid; gap: 14px; }
+  .tb__cats .chip { font-size: 14px; padding: 10px 20px; }
+  .tb__tags { padding-left: 4px; }
+  .chip--small { font-size: 12.5px; padding: 6px 14px; background: transparent; box-shadow: inset 0 0 0 1px rgba(3, 83, 47, .18); }
+  .chip--small.is-active { box-shadow: none; }
+</style>

@@ -5,25 +5,25 @@ import Base from '../../layouts/Base.astro';
 import PostCard from '../../components/PostCard.astro';
 import Newsletter from '../../components/Newsletter.astro';
 import ShareLinks from '../../components/ShareLinks.astro';
-import { SECTIONS, TOPICS } from '../../data/site';
-import { formatDate, getPosts, getRelated, readingTime, type Post } from '../../lib/posts';
+import { CATEGORIES, TAGS } from '../../data/site';
+import { formatDate, getPosts, getRelated, readingTime, tagUrl, type Post } from '../../lib/posts';
 
 export async function getStaticPaths() {
   const posts = await getPosts();
-  return posts.map((post) => ({ params: { section: post.data.section, slug: post.id }, props: { post } }));
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
 }
 
 const { post } = Astro.props as { post: Post };
-const { title, description, date, updated, author, section, topics, cover, coverAlt, coverCredit } = post.data;
+const { title, description, date, updated, author, category, tags, cover, coverAlt, coverCredit } = post.data;
 const { Content } = await render(post);
 const related = await getRelated(post);
-const sec = SECTIONS[section];
+const cat = CATEGORIES[category];
 const ogImage = cover ? (await getImage({ src: cover, width: 1200, format: 'jpg' })).src : undefined;
 ---
 <Base title={title} description={description} image={ogImage} type="article" published={date} modified={updated} author={author}>
   <article class="post">
     <header class="post__head wrap">
-      <a class="post__back" href={`/${section}/`}>← {sec.label}</a>
+      <a class="post__back" href="/blog/">← Blog</a>
       <h1 class="reveal">{title}</h1>
       <p class="post__dek reveal">{description}</p>
       <div class="post__meta reveal">
@@ -32,17 +32,16 @@ const ogImage = cover ? (await getImage({ src: cover, width: 1200, format: 'jpg'
         <span>{readingTime(post)} min read</span>
         {updated && <span>Updated <time datetime={updated.toISOString()}>{formatDate(updated)}</time></span>}
       </div>
-      {topics.length > 0 && (
-        <ul class="chips post__topics reveal" aria-label="Topics">
-          {topics.map((t) => <li><a class="chip" href={`/topics/${t}/`}>{TOPICS[t]}</a></li>)}
-        </ul>
-      )}
+      <ul class="chips post__topics reveal" aria-label="Category and tags">
+        <li><a class="chip is-active" href={tagUrl(category)}>{cat.label}</a></li>
+        {tags.map((t) => <li><a class="chip" href={tagUrl(t)}>{TAGS[t]}</a></li>)}
+      </ul>
     </header>
 
     <div class="post__cover wrap reveal">
       {cover
         ? <Image src={cover} alt={coverAlt ?? ''} widths={[800, 1400, 2000]} sizes="(max-width: 1240px) 100vw, 1240px" loading="eager" />
-        : <div class:list={['art', `art--${sec.art}`]} aria-hidden="true"></div>}
+        : <div class:list={['art', `art--${cat.art}`]} aria-hidden="true"></div>}
       {coverCredit && <a class="post__credit" href={coverCredit} rel="noopener" target="_blank">Photo: {new URL(coverCredit).hostname.replace('www.', '')}</a>}
     </div>
 

@@ -2,8 +2,8 @@
 title: What Nobody Tells You About Starting Again
 description: A new city, a new job, a new chapter after loss. Starting again is rarely as tidy as the stories make it sound — and that is all right.
 date: 2026-12-05
-section: life-unfiltered
-topics: [resilience, perspectives]
+category: life-unfiltered
+tags: [resilience, perspectives]
 cover: ./images/starting-again.jpg
 coverAlt: A lone walker on a winding road through misty trees at sunrise
 coverCredit: https://www.pexels.com/photo/person-walking-on-road-2131850/

@@ -4,8 +4,8 @@ import Hero from '../components/Hero.astro';
 import PostCard from '../components/PostCard.astro';
 import Newsletter from '../components/Newsletter.astro';
 import Carousel from '../components/Carousel.astro';
-import { SITE, TOPICS, SECTION_TOPICS } from '../data/site';
-import { getPosts } from '../lib/posts';
+import { SITE, TAGS, CATEGORY_TAGS } from '../data/site';
+import { getPosts, tagUrl } from '../lib/posts';
 import { Image } from 'astro:assets';
 // Photos from Pexels (free licence) — sources listed in CREDITS.md
 import joysPhoto from '../assets/photos/little-joys.jpg';
@@ -59,15 +59,15 @@ const partner = `mailto:${SITE.email}?subject=${encodeURIComponent('Partnering w
       <ul class="themes">
         {themes.map((t, i) => (
           <li class="theme reveal">
-            <a href={`/topics/${t.topic}/`}>
+            <a href={tagUrl(t.topic)}>
               <Image class="theme__art" src={t.photo} alt={t.alt} widths={[300, 600]} sizes="(max-width: 1080px) 50vw, 300px" style={`--shape: var(--blob-${i + 1})`} />
-              <h3>{TOPICS[t.topic]}</h3>
+              <h3>{TAGS[t.topic]}</h3>
               <p>{t.text}</p>
             </a>
           </li>
         ))}
       </ul>
-      <a class="more bs__more reveal" href="/the-beautiful-side/">Explore The Beautiful Side</a>
+      <a class="more bs__more reveal" href={tagUrl('the-beautiful-side')}>Read The Beautiful Side</a>
     </div>
   </section>
 
@@ -76,8 +76,8 @@ const partner = `mailto:${SITE.email}?subject=${encodeURIComponent('Partnering w
     <section class="section section--paper dome latest" aria-labelledby="latest-title">
       <div class="wrap">
         <div class="latest__head reveal">
-          <h2 id="latest-title">Fresh from the <em>journal</em></h2>
-          <a class="more" href="/editorial/">Read the Editorial</a>
+          <h2 id="latest-title">Fresh from the <em>blog</em></h2>
+          <a class="more" href="/blog/">All posts</a>
         </div>
         <PostCard post={lead} variant="feature" class="reveal" />
         {others.length > 0 && (
@@ -102,15 +102,15 @@ const partner = `mailto:${SITE.email}?subject=${encodeURIComponent('Partnering w
       <ul class="notes">
         {notes.map((n) => (
           <li class="note reveal">
-            <a href={`/topics/${n.topic}/`}>
-              <span class="tag">{TOPICS[n.topic]}</span>
+            <a href={tagUrl(n.topic)}>
+              <span class="tag">{TAGS[n.topic]}</span>
               <h3>{n.title}</h3>
               <p>{n.text}</p>
             </a>
           </li>
         ))}
       </ul>
-      <a class="more lu__more reveal" href="/life-unfiltered/">All stories</a>
+      <a class="more lu__more reveal" href={tagUrl('life-unfiltered')}>Read Life Unfiltered</a>
     </div>
   </section>
 
@@ -133,12 +133,12 @@ const partner = `mailto:${SITE.email}?subject=${encodeURIComponent('Partnering w
         <p class="kicker">The Editorial</p>
         <h2>Ideas that challenge. Words that inspire&nbsp;<em>change.</em></h2>
         <p class="ed__text">We believe words have power — to question, educate, challenge assumptions and inspire meaningful change. Our editorial space explores the issues shaping our society, and the ideas that could change it for the better.</p>
-        <a class="btn btn--gold" href="/editorial/">Read the Editorial</a>
+        <a class="btn btn--gold" href={tagUrl('editorial')}>Read The Editorial</a>
       </div>
       <div class="ed__side">
         <blockquote class="reveal">We may not have all the answers, but we believe meaningful change often begins when someone is willing to ask the right&nbsp;questions.</blockquote>
         <ul class="cloud reveal" aria-label="Topics we write about">
-          {SECTION_TOPICS.editorial.map((t) => <li><a href={`/topics/${t}/`}>{TOPICS[t]}</a></li>)}
+          {CATEGORY_TAGS.editorial.map((t) => <li><a href={tagUrl(t)}>{TAGS[t]}</a></li>)}
         </ul>
       </div>
     </div>
@@ -175,7 +175,7 @@ const partner = `mailto:${SITE.email}?subject=${encodeURIComponent('Partnering w
         <a class="btn btn--ghost" href={partner}>Partner with us</a>
       </div>
     </div>
-    <div class="wrap nl-wrap"><Newsletter /></div>
+    <div class="wrap nl-wrap" id="newsletter"><Newsletter /></div>
   </section>
 </Base>
 
