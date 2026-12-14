@@ -1,5 +1,5 @@
 ---
-import { Image, getImage } from 'astro:assets';
+import { Image } from 'astro:assets';
 import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import PostCard from '../../components/PostCard.astro';
@@ -18,9 +18,10 @@ const { title, description, date, updated, author, category, tags, cover, coverA
 const { Content } = await render(post);
 const related = await getRelated(post);
 const cat = CATEGORIES[category];
-const ogImage = cover ? (await getImage({ src: cover, width: 1200, format: 'jpg' })).src : undefined;
+// link preview: the post's own image (built by src/pages/og/[slug].jpg.ts), or the logo card
+const ogImage = cover ? `/og/${post.id}.jpg` : undefined;
 ---
-<Base title={title} description={description} image={ogImage} type="article" published={date} modified={updated} author={author}>
+<Base title={title} description={description} image={ogImage} imageAlt={cover ? coverAlt : undefined} type="article" published={date} modified={updated} author={author}>
   <article class="post">
     <header class="post__head wrap">
       <a class="post__back" href="/blog/">← Blog</a>
