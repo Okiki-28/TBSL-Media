@@ -44,16 +44,12 @@ const label = topics[0] ? TOPICS[topics[0]] : SECTIONS[section].label;
   .pc__pic { display: block; overflow: hidden; aspect-ratio: 4 / 3; transition: border-radius .8s var(--ease), transform .6s var(--spring); }
   .pc__pic :global(img), .pc__pic .art { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease); }
   .pc:hover .pc__pic :global(img), .pc:hover .pc__pic .art { transform: scale(1.05); }
-  .pc:hover .pc__pic { transform: rotate(-1deg); }
 
   .shape--leaf { border-radius: var(--leaf); }
   .shape--blob-1 { border-radius: var(--blob-1); aspect-ratio: 1; }
   .shape--blob-2 { border-radius: var(--blob-2); aspect-ratio: 1; }
   .shape--arch { border-radius: 999px 999px 24px 24px; aspect-ratio: 4 / 5; }
   .shape--soft { border-radius: 32px; }
-  .pc:hover .shape--blob-1 { border-radius: var(--blob-3); }
-  .pc:hover .shape--blob-2 { border-radius: var(--blob-4); }
-  .pc:hover .shape--leaf { border-radius: 160px 28px 160px 28px; }
 
   .pc__meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; margin-bottom: 10px; }
   .pc__date { font-size: 13px; color: var(--muted); }
@@ -65,12 +61,12 @@ const label = topics[0] ? TOPICS[topics[0]] : SECTIONS[section].label;
 
   .pc--feature { display: grid; grid-template-columns: 1.15fr 1fr; gap: clamp(28px, 5vw, 72px); align-items: center; }
   .pc--feature .pc__pic { aspect-ratio: 5 / 4; }
-  .pc--feature .pc__title { font-size: clamp(36px, 4.4vw, 62px); line-height: 1.02; }
+  .pc--feature .pc__title { font-size: clamp(30px, 3.4vw, 48px); line-height: 1.08; }
   .pc--feature .pc__desc { font-size: clamp(17px, 1.3vw, 19px); margin-bottom: 26px; max-width: 44ch; }
   .pc--feature .more { position: relative; z-index: 1; }
 
   .pc--line { padding: 22px 0; border-bottom: 1px solid rgba(3,83,47,.14); }
-  .pc--line .pc__title { font-size: clamp(24px, 2.2vw, 30px); }
+  .pc--line .pc__title { font-size: clamp(21px, 1.8vw, 26px); }
   .pc--line .pc__meta { margin-bottom: 6px; }
 
   @media (max-width: 860px) {

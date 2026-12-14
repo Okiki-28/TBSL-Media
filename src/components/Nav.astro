@@ -1,6 +1,6 @@
 ---
 import { Image } from 'astro:assets';
-import logo from '../assets/logo.png';
+import logo from '../assets/logo.svg';
 import { NAV } from '../data/site';
 
 const path = Astro.url.pathname;
@@ -9,7 +9,7 @@ const isActive = (href: string) => !href.includes('#') && path.startsWith(href);
 <header class="nav" data-nav>
   <div class="nav__inner">
     <a class="nav__logo" href="/" aria-label="TBSL Media — home">
-      <Image src={logo} alt="TBSL Media" width={200} loading="eager" />
+      <Image src={logo} alt="TBSL Media" loading="eager" />
     </a>
     <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-links" data-nav-toggle>
       <span></span><span></span><span class="sr-only">Menu</span>
@@ -95,7 +95,7 @@ const isActive = (href: string) => !href.includes('#') && path.startsWith(href);
     }
     .nav.is-open .nav__links { transform: none; opacity: 1; visibility: visible; }
     .nav__links a {
-      font-family: var(--serif); font-size: 28px; font-weight: 500; letter-spacing: 0;
+      font-family: var(--serif); font-size: 24px; font-weight: 500; letter-spacing: 0;
       padding: 12px 4px; border-radius: 0; border-bottom: 1px solid rgba(3, 83, 47, .08);
     }
     .nav__links a:last-child { border-bottom: 0; }

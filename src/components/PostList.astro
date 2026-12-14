@@ -28,10 +28,10 @@ const [first, ...rest] = posts;
   }
   /* push the middle column down so rows don't line up like a spreadsheet */
   .pl__grid > :global(:nth-child(3n+2)) { margin-top: 70px; }
-  .pl__grid :global(h2) { font-size: clamp(24px, 2.2vw, 30px); line-height: 1.15; }
-  .pl :global(.pc--feature h2) { font-size: clamp(36px, 4.4vw, 62px); line-height: 1.02; }
+  .pl__grid :global(h2) { font-size: clamp(21px, 1.8vw, 26px); line-height: 1.2; }
+  .pl :global(.pc--feature h2) { font-size: clamp(30px, 3.4vw, 48px); line-height: 1.08; }
   .pl__empty {
-    font-family: var(--serif); font-style: italic; font-size: clamp(24px, 2.4vw, 32px); color: var(--muted);
+    font-family: var(--serif); font-style: italic; font-size: clamp(21px, 2vw, 26px); color: var(--muted);
     padding: 60px 0; text-align: center;
   }
   @media (max-width: 960px) {

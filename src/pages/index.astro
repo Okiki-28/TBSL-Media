@@ -200,7 +200,7 @@ const partner = `mailto:${SITE.email}?subject=${encodeURIComponent('Partnering w
   .theme:nth-child(4) { margin-top: 120px; }
   .theme a { display: block; text-decoration: none; }
   .theme__art { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: var(--shape); margin-bottom: 26px; transition: border-radius 1s var(--ease), transform .8s var(--spring); }
-  .theme a:hover .theme__art { border-radius: var(--blob-3); transform: rotate(-4deg) scale(1.03); }
+  .theme a:hover .theme__art { transform: scale(1.02); }
   .theme h3 { margin-bottom: 8px; }
   .theme p { color: var(--muted); font-size: 15px; }
   .bs__more { grid-column: 1 / -1; justify-self: end; margin-top: 48px; }
@@ -217,7 +217,7 @@ const partner = `mailto:${SITE.email}?subject=${encodeURIComponent('Partnering w
   .lu__head h2 { margin-bottom: 28px; }
   .lu__quote {
     grid-column: 8 / 13; align-self: end;
-    font-family: var(--serif); font-style: italic; font-size: clamp(26px, 2.6vw, 38px); line-height: 1.22;
+    font-family: var(--serif); font-style: italic; font-size: clamp(22px, 2.1vw, 30px); line-height: 1.3;
     color: var(--green); padding-left: 24px; border-left: 2px solid var(--gold);
     transform: translateY(40px);
   }
@@ -226,13 +226,12 @@ const partner = `mailto:${SITE.email}?subject=${encodeURIComponent('Partnering w
     display: flex; flex-direction: column; gap: 12px; min-height: 280px; text-decoration: none;
     background: #fff; padding: clamp(28px, 3vw, 44px); border-radius: 28px;
     box-shadow: 0 24px 50px -36px rgba(1,39,22,.45);
-    transform: rotate(var(--rot)); transition: transform .6s var(--spring), box-shadow .6s;
+    transition: transform .5s var(--ease), box-shadow .5s;
   }
-  .note:nth-child(1) { --rot: -2deg; }
-  .note:nth-child(2) { --rot: 1.5deg; margin-top: 60px; }
-  .note:nth-child(3) { --rot: -1deg; margin-top: 16px; }
-  .note a:hover { transform: rotate(0) translateY(-6px); box-shadow: 0 34px 60px -36px rgba(1,39,22,.55); }
-  .note h3 { font-size: clamp(28px, 2.6vw, 36px); }
+  .note:nth-child(2) { margin-top: 48px; }
+  .note:nth-child(3) { margin-top: 16px; }
+  .note a:hover { transform: translateY(-4px); box-shadow: 0 34px 60px -36px rgba(1,39,22,.55); }
+  .note h3 { font-size: clamp(23px, 2vw, 28px); }
   .note p { color: var(--muted); font-size: 15px; }
   .lu__more { grid-column: 1 / -1; justify-self: center; margin-top: 56px; }
 
@@ -254,7 +253,7 @@ const partner = `mailto:${SITE.email}?subject=${encodeURIComponent('Partnering w
 
   .screen--feature .screen__frame { aspect-ratio: auto; height: calc(100% - 92px); min-height: 300px; border-radius: 32px 160px 32px 32px; }
   .screen h3 { margin-top: 4px; }
-  .screen--feature h3 { font-size: clamp(30px, 3.4vw, 44px); }
+  .screen--feature h3 { font-size: clamp(26px, 2.6vw, 36px); }
   .play {
     position: relative; z-index: 2;
     width: 72px; height: 72px; border-radius: 50%;
@@ -275,7 +274,7 @@ const partner = `mailto:${SITE.email}?subject=${encodeURIComponent('Partnering w
   .ed__text { font-size: 18px; margin: 28px 0 36px; max-width: 52ch; }
   .ed .kicker { color: var(--gold-soft); }
   .ed blockquote {
-    font-family: var(--serif); font-style: italic; font-size: clamp(28px, 2.8vw, 40px); line-height: 1.22;
+    font-family: var(--serif); font-style: italic; font-size: clamp(23px, 2.2vw, 32px); line-height: 1.3;
     color: var(--cream); margin-top: 20px;
   }
   .ed blockquote::before { content: "“"; display: block; font-size: 3em; line-height: .6; color: var(--gold); margin-bottom: 4px; }
@@ -283,12 +282,12 @@ const partner = `mailto:${SITE.email}?subject=${encodeURIComponent('Partnering w
   .cloud a {
     display: inline-block; padding: 10px 20px; border-radius: 999px;
     border: 1px solid rgba(221,191,134,.4); color: var(--gold-pale); text-decoration: none;
-    font-family: var(--serif); font-size: clamp(19px, 1.6vw, 23px);
+    font-family: var(--serif); font-size: clamp(17px, 1.3vw, 20px);
     transition: background .3s, color .3s, transform .5s var(--spring);
   }
-  .cloud li:nth-child(3n+1) a { font-size: clamp(22px, 2vw, 28px); font-style: italic; }
+  .cloud li:nth-child(3n+1) a { font-size: clamp(19px, 1.6vw, 23px); }
   .cloud li:nth-child(even) a { transform: translateY(6px); }
-  .cloud a:hover { background: var(--gold); color: var(--green-ink); transform: rotate(-3deg) scale(1.05); }
+  .cloud a:hover { background: var(--gold); color: var(--green-ink); transform: translateY(-1px); }
 
   /* ---- About ---- */
   .about { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(40px, 7vw, 110px); align-items: start; }
@@ -306,7 +305,7 @@ const partner = `mailto:${SITE.email}?subject=${encodeURIComponent('Partnering w
     display: flex; align-items: center; justify-content: space-between; gap: 24px 40px; flex-wrap: wrap;
     padding-top: 40px; border-top: 1px solid rgba(3,83,47,.14);
   }
-  .partner p { font-family: var(--serif); font-size: clamp(24px, 2.2vw, 32px); line-height: 1.3; color: var(--green); max-width: 40ch; }
+  .partner p { font-family: var(--serif); font-size: clamp(21px, 1.8vw, 26px); line-height: 1.3; color: var(--green); max-width: 40ch; }
   .partner strong { font-weight: 600; font-style: italic; color: var(--gold); }
   .nl-wrap { margin-top: clamp(80px, 10vw, 140px); }
 

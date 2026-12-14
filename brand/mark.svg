@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80.0 62.0" width="80" height="62" role="img" aria-label="TBSL Media"><g transform="translate(0 -9)">
+    <g transform="translate(-20 0)">
+      <path d="M40 50 A20 20 0 0 1 80 50 Z" fill="#c49a55"/>
+      <g stroke="#c49a55" stroke-width="2.8" stroke-linecap="round" fill="none"><path d="M86.41 44.39 L95.21 42.52"/><path d="M81.84 34.13 L86.70 30.60"/><path d="M73.50 26.62 L78.00 18.82"/><path d="M60.00 23.00 L60.00 11.00"/><path d="M46.50 26.62 L42.00 18.82"/><path d="M38.16 34.13 L33.30 30.60"/><path d="M33.59 44.39 L24.79 42.52"/></g>
+      <g stroke="#03532f" stroke-linecap="round" fill="none">
+        <path d="M22 55 L98 55" stroke-width="3.4"/>
+        <path d="M38 62.5 L82 62.5" stroke-width="2.6" opacity=".55"/>
+        <path d="M51 69 L69 69" stroke-width="2.2" opacity=".3"/>
+      </g>
+    </g></g></svg>

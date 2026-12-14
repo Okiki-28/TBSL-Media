@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120.0 120.0" width="120" height="120" role="img" aria-label="TBSL Media"><rect width="120" height="120" rx="26" fill="#03532f"/><g transform="translate(11.00 19.57) scale(1.225)">
+    <g transform="translate(-20 0)">
+      <path d="M40 50 A20 20 0 0 1 80 50 Z" fill="#ddbf86"/>
+      <g stroke="#ddbf86" stroke-width="2.8" stroke-linecap="round" fill="none"><path d="M86.41 44.39 L95.21 42.52"/><path d="M81.84 34.13 L86.70 30.60"/><path d="M73.50 26.62 L78.00 18.82"/><path d="M60.00 23.00 L60.00 11.00"/><path d="M46.50 26.62 L42.00 18.82"/><path d="M38.16 34.13 L33.30 30.60"/><path d="M33.59 44.39 L24.79 42.52"/></g>
+      <g stroke="#fbf8f0" stroke-linecap="round" fill="none">
+        <path d="M22 55 L98 55" stroke-width="3.4"/>
+        
+      </g>
+    </g></g></svg>
