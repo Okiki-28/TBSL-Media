@@ -54,4 +54,4 @@ Pushing to `main` runs `.github/workflows/deploy.yml`, which builds the site and
 ## Before launch
 - Replace the placeholder email `hello@tbslmedia.com` in `src/data/site.ts`.
 - Swap the newsletter `mailto:` button (`src/components/Newsletter.astro`) for a real sign-up form.
-- Replace the sample posts and the illustrated placeholders with real writing, photography and video.
+- Replace the sample posts with real writing, and the stock photos (see CREDITS.md) with your own photography and video where you can.

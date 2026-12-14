@@ -17,6 +17,8 @@ const posts = defineCollection({
       topics: z.array(z.enum(TOPIC_IDS)).default([]),
       cover: image().optional(),
       coverAlt: z.string().optional(),
+      /** link to where the photo came from, shown under it */
+      coverCredit: z.url().optional(),
       featured: z.boolean().default(false),
       draft: z.boolean().default(false),
     }),

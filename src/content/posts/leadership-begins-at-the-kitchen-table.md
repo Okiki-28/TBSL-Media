@@ -4,6 +4,9 @@ description: Before young people lead teams, classrooms or communities, they lea
 date: 2026-12-01
 section: editorial
 topics: [leadership, youth-development, family-life]
+cover: ./images/kitchen-table.jpg
+coverAlt: Three generations of a family cooking together in a kitchen
+coverCredit: https://www.pexels.com/photo/father-cooking-in-the-kitchen-with-his-children-8507634/
 ---
 
 We often talk about developing young leaders as though leadership were a course to be taken later — a programme, a title, a badge. But long before any of that, children are watching how the adults around them handle disagreement, responsibility and power.

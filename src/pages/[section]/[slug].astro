@@ -14,7 +14,7 @@ export async function getStaticPaths() {
 }
 
 const { post } = Astro.props as { post: Post };
-const { title, description, date, updated, author, section, topics, cover, coverAlt } = post.data;
+const { title, description, date, updated, author, section, topics, cover, coverAlt, coverCredit } = post.data;
 const { Content } = await render(post);
 const related = await getRelated(post);
 const sec = SECTIONS[section];
@@ -43,6 +43,7 @@ const ogImage = cover ? (await getImage({ src: cover, width: 1200, format: 'jpg'
       {cover
         ? <Image src={cover} alt={coverAlt ?? ''} widths={[800, 1400, 2000]} sizes="(max-width: 1240px) 100vw, 1240px" loading="eager" />
         : <div class:list={['art', `art--${sec.art}`]} aria-hidden="true"></div>}
+      {coverCredit && <a class="post__credit" href={coverCredit} rel="noopener" target="_blank">Photo: {new URL(coverCredit).hostname.replace('www.', '')}</a>}
     </div>
 
     <div class="post__body wrap">
@@ -94,6 +95,8 @@ const ogImage = cover ? (await getImage({ src: cover, width: 1200, format: 'jpg'
     border-radius: 40px 220px 40px 40px;
   }
   .post__cover .art { aspect-ratio: 21 / 6; }
+  .post__credit { display: block; text-align: right; margin-top: 10px; font-size: 12px; color: var(--muted); text-decoration: none; }
+  .post__credit:hover { color: var(--gold); }
 
   .post__body { max-width: calc(720px + 2 * var(--gutter)); margin-top: clamp(48px, 6vw, 80px); }
   .post__foot { margin-top: 64px; padding-top: 32px; border-top: 1px solid rgba(3,83,47,.14); }

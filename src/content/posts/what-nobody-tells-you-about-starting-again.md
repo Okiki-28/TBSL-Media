@@ -4,6 +4,9 @@ description: A new city, a new job, a new chapter after loss. Starting again is 
 date: 2026-12-05
 section: life-unfiltered
 topics: [resilience, perspectives]
+cover: ./images/starting-again.jpg
+coverAlt: A lone walker on a winding road through misty trees at sunrise
+coverCredit: https://www.pexels.com/photo/person-walking-on-road-2131850/
 ---
 
 There is a version of starting again that we see in films. A door closes, a montage plays, and within a few minutes the hero is standing somewhere new, lighter and wiser.

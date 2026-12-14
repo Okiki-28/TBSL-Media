@@ -4,6 +4,9 @@ description: Somewhere between the school run and bedtime, "How was your day?" b
 date: 2026-12-12
 section: editorial
 topics: [family-life, education]
+cover: ./images/questions.jpg
+coverAlt: A mother and her young daughter smiling and talking at a kitchen table
+coverCredit: https://www.pexels.com/photo/happy-mother-and-daughter-enjoying-morning-meal-in-kitchen-4149011/
 featured: true
 ---
 

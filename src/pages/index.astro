@@ -5,16 +5,27 @@ import PostCard from '../components/PostCard.astro';
 import Newsletter from '../components/Newsletter.astro';
 import { SITE, TOPICS, SECTION_TOPICS } from '../data/site';
 import { getPosts } from '../lib/posts';
+import { Image } from 'astro:assets';
+// Photos from Pexels (free licence) — sources listed in CREDITS.md
+import joysPhoto from '../assets/photos/little-joys.jpg';
+import relationshipsPhoto from '../assets/photos/relationships.jpg';
+import wellbeingPhoto from '../assets/photos/wellbeing.jpg';
+import growthPhoto from '../assets/photos/growth.jpg';
+import originalPhoto from '../assets/photos/watch-original.jpg';
+import skitsPhoto from '../assets/photos/watch-skits.jpg';
+import shortsPhoto from '../assets/photos/watch-shorts.jpg';
+import interviewsPhoto from '../assets/photos/watch-interviews.jpg';
+import communityPhoto from '../assets/photos/community.jpg';
 
 const posts = await getPosts();
 const lead = posts.find((p) => p.data.featured) ?? posts[0];
 const others = posts.filter((p) => p !== lead).slice(0, 3);
 
 const themes = [
-  { topic: 'little-joys', art: 'sun', text: 'The small, everyday moments that quietly make life beautiful.' },
-  { topic: 'relationships', art: 'rings', text: 'Love, belonging and the people who walk through life with us.' },
-  { topic: 'wellbeing', art: 'leaf', text: 'Caring for body, mind and spirit, one gentle step at a time.' },
-  { topic: 'personal-growth', art: 'rise', text: 'Reflections, victories and lessons that help us become more.' },
+  { topic: 'little-joys', photo: joysPhoto, alt: 'Two children laughing outdoors', text: 'The small, everyday moments that quietly make life beautiful.' },
+  { topic: 'relationships', photo: relationshipsPhoto, alt: 'A grandmother hugging her grandson at the kitchen table', text: 'Love, belonging and the people who walk through life with us.' },
+  { topic: 'wellbeing', photo: wellbeingPhoto, alt: 'A woman walking along a sunlit forest path', text: 'Caring for body, mind and spirit, one gentle step at a time.' },
+  { topic: 'personal-growth', photo: growthPhoto, alt: 'Cupped hands holding a young seedling', text: 'Reflections, victories and lessons that help us become more.' },
 ] as const;
 
 const notes = [
@@ -24,10 +35,10 @@ const notes = [
 ] as const;
 
 const screens = [
-  { art: 'film', tag: 'Featured · Premiering soon', title: 'The first TBSL Media original' },
-  { art: 'skit', tag: 'Coming soon', title: 'Original Skits' },
-  { art: 'short', tag: 'Coming soon', title: 'Short Films' },
-  { art: 'talk', tag: 'Coming soon', title: 'Interviews & Productions' },
+  { photo: originalPhoto, tag: 'Featured · Premiering soon', title: 'The first TBSL Media original' },
+  { photo: skitsPhoto, tag: 'Coming soon', title: 'Original Skits' },
+  { photo: shortsPhoto, tag: 'Coming soon', title: 'Short Films' },
+  { photo: interviewsPhoto, tag: 'Coming soon', title: 'Interviews & Productions' },
 ];
 
 const partner = `mailto:${SITE.email}?subject=${encodeURIComponent('Partnering with TBSL Media')}`;
@@ -48,7 +59,7 @@ const partner = `mailto:${SITE.email}?subject=${encodeURIComponent('Partnering w
         {themes.map((t, i) => (
           <li class="theme reveal">
             <a href={`/topics/${t.topic}/`}>
-              <div class:list={['theme__art', 'art', `art--${t.art}`]} style={`--shape: var(--blob-${i + 1})`}></div>
+              <Image class="theme__art" src={t.photo} alt={t.alt} widths={[300, 600]} sizes="(max-width: 1080px) 50vw, 300px" style={`--shape: var(--blob-${i + 1})`} />
               <h3>{TOPICS[t.topic]}</h3>
               <p>{t.text}</p>
             </a>
@@ -114,7 +125,10 @@ const partner = `mailto:${SITE.email}?subject=${encodeURIComponent('Partnering w
     <ul class="rail" aria-label="Videos">
       {screens.map((s, i) => (
         <li class:list={['screen', 'reveal', { 'screen--feature': i === 0 }]}>
-          <div class:list={['screen__frame', 'art', `art--${s.art}`]}><span class="play" aria-hidden="true"></span></div>
+          <div class="screen__frame">
+            <Image src={s.photo} alt="" widths={[400, 800, 1400]} sizes={i === 0 ? '(max-width: 860px) 90vw, 760px' : '380px'} />
+            <span class="play" aria-hidden="true"></span>
+          </div>
           <span class="tag">{s.tag}</span>
           <h3>{s.title}</h3>
         </li>
@@ -146,6 +160,7 @@ const partner = `mailto:${SITE.email}?subject=${encodeURIComponent('Partnering w
       <div class="about__head reveal">
         <p class="kicker">About Us</p>
         <h2>Our story. Our faith. Our&nbsp;<em>purpose.</em></h2>
+        <Image class="about__photo" src={communityPhoto} alt="Many hands from different people joined together in the middle" widths={[500, 1000]} sizes="(max-width: 860px) 90vw, 560px" />
         <p class="lede">TBSL Media was born from a conviction that every life has value, every story deserves to be heard and everyone deserves the opportunity to flourish. Rooted in Christian faith and guided by love, compassion and service to humanity, we are building a platform that goes beyond storytelling.</p>
       </div>
       <ul class="pillars">
@@ -184,7 +199,7 @@ const partner = `mailto:${SITE.email}?subject=${encodeURIComponent('Partnering w
   .theme:nth-child(3) { margin-top: 30px; }
   .theme:nth-child(4) { margin-top: 120px; }
   .theme a { display: block; text-decoration: none; }
-  .theme__art { aspect-ratio: 1; border-radius: var(--shape); margin-bottom: 26px; transition: border-radius 1s var(--ease), transform .8s var(--spring); }
+  .theme__art { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: var(--shape); margin-bottom: 26px; transition: border-radius 1s var(--ease), transform .8s var(--spring); }
   .theme a:hover .theme__art { border-radius: var(--blob-3); transform: rotate(-4deg) scale(1.03); }
   .theme h3 { margin-bottom: 8px; }
   .theme p { color: var(--muted); font-size: 15px; }
@@ -232,12 +247,16 @@ const partner = `mailto:${SITE.email}?subject=${encodeURIComponent('Partnering w
   .rail::-webkit-scrollbar { display: none; }
   .screen { flex: 0 0 clamp(260px, 30vw, 380px); scroll-snap-align: start; }
   .screen--feature { flex-basis: clamp(300px, 56vw, 760px); }
-  .screen__frame { aspect-ratio: 4 / 5; border-radius: 32px; display: grid; place-items: center; margin-bottom: 18px; }
+  .screen__frame { position: relative; overflow: hidden; aspect-ratio: 4 / 5; border-radius: 32px; display: grid; place-items: center; margin-bottom: 18px; background: var(--paper); }
+  .screen__frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease); }
+  .screen__frame::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 50%, rgba(1,39,22,.35)); }
+  .screen:hover .screen__frame img { transform: scale(1.05); }
+
   .screen--feature .screen__frame { aspect-ratio: auto; height: calc(100% - 92px); min-height: 300px; border-radius: 32px 160px 32px 32px; }
   .screen h3 { margin-top: 4px; }
   .screen--feature h3 { font-size: clamp(30px, 3.4vw, 44px); }
   .play {
-    position: relative; z-index: 1;
+    position: relative; z-index: 2;
     width: 72px; height: 72px; border-radius: 50%;
     border: 1.5px solid var(--green);
     background: rgba(251,248,240,.7);
@@ -274,6 +293,7 @@ const partner = `mailto:${SITE.email}?subject=${encodeURIComponent('Partnering w
   /* ---- About ---- */
   .about { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(40px, 7vw, 110px); align-items: start; }
   .about__head h2 { margin-bottom: 28px; }
+  .about__photo { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; border-radius: var(--leaf); margin-bottom: 32px; }
   .pillars { list-style: none; display: grid; gap: 22px; padding-top: 12px; }
   .pillar { position: relative; padding: 28px 32px 28px 76px; background: var(--paper); border-radius: 28px; }
   .pillar:nth-child(2) { margin-left: clamp(0px, 4vw, 60px); border-radius: 28px 90px 28px 28px; }

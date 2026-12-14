@@ -4,6 +4,9 @@ description: A small habit for busy days — stepping outside, doing nothing in 
 date: 2026-12-09
 section: the-beautiful-side
 topics: [little-joys, wellbeing]
+cover: ./images/doorstep.jpg
+coverAlt: A glass of tea glowing in warm morning light
+coverCredit: https://www.pexels.com/photo/glass-mug-2013749/
 ---
 
 It started as a way to get five minutes of quiet before the house woke up. A cup of tea, the front step, and a promise to do nothing more ambitious than look.
